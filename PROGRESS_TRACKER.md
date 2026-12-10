@@ -22,7 +22,7 @@ Update each row immediately after completing a step's Verification Checklist and
 | `STEP-012` | M5 (Due **Mon, 07 Dec**) | Optimization 2: Robustness-Aware Training Augmentation | M4 Odito Al Nafiu | Dec 05 | `DONE` | Degraded F1 0.6939->0.6908 + fig09 (2026-12-10) |
 | `STEP-013` | M5 (Due **Mon, 07 Dec**) | Optimization 3 & Controlled Ablation Study | M4 Odito Al Nafiu | Dec 06 | `DONE` | Calib t=0.49 + Unseen-Gen F1=0.2989 + table02/03/fig10 (2026-12-10) |
 | `STEP-014` | M5 (Due **Mon, 07 Dec**) | Final Test Evaluation, Per-Generator Breakdown & Latency | M4 Odito Al Nafiu | Dec 07 | `DONE` | table04/05, fig11/12, GPU 6.172ms / CPU 70.38ms (2026-12-10) |
-| `STEP-015` | M5 (Due **Mon, 07 Dec**) | Explainability (Grad-CAM + FFT), Error Analysis & Model Selection | M4 Odito Al Nafiu | Dec 07 | `IN_PROGRESS` | `model_selection_and_error_analysis.md` + `08_final_evaluation_and_xai.ipynb` pushed; awaiting 1-min Kaggle Run All |
+| `STEP-015` | M5 (Due **Mon, 07 Dec**) | Explainability (Grad-CAM + FFT), Error Analysis & Model Selection | M4 Odito Al Nafiu | Dec 07 | `DONE` | fig13-fig15, error analysis & demo samples pushed from Kaggle (2026-12-10) |
 | `STEP-016` | M6 (Due **Fri, 11 Dec**) | Export Final Model, Face-Crop Engine & Input Validator | M5 Ishrat Jahan | Dec 09 | `DONE` | `model_config.json`, `validator.py`, `face_detector.py`, `inference.py` + `final_resnet50_ekyc.pt` (2026-12-10) |
 | `STEP-017` | M6 (Due **Fri, 11 Dec**) | Build Streamlit Industry e-KYC Vision Application | M5 Ishrat Jahan | Dec 10–11 | `DONE` | `07_app/app.py` (Upload / Webcam / Demo Gallery + Grad-CAM + FFT + Error Handling) (2026-12-10) |
 | `STEP-018` | M7 (Due **Sun, 13 Dec**) | End-to-End App Testing, Screenshots & Live Demo Rehearsal | M5 Ishrat Jahan + All | Dec 12 | `PENDING` | — |
@@ -36,6 +36,6 @@ Update each row immediately after completing a step's Verification Checklist and
 - [x] **GATE 1 (After `STEP-002`):** Team charter ratified, repo skeleton pushed, AI usage log active. *(PASS — 2026-11-25)*
 - [x] **GATE 2 (After `STEP-006`):** `DS0001` verified, visual EDA complete, zero-leakage split locked, training-only augmentation verified. *(PASS — 2026-11-25)*
 - [x] **GATE 3 (After `STEP-010`):** 4 distinct models across 3 families trained & logged reproducibly. *(PASS — 2026-12-10)*
-- [ ] **GATE 4 (After `STEP-015`):** 3 optimizations + ablation + test metrics + Grad-CAM + failure cases finalized; winning model selected.
+- [x] **GATE 4 (After `STEP-015`):** 3 optimizations + ablation + test metrics + Grad-CAM + failure cases finalized; winning model selected. *(PASS — 2026-12-10)*
 - [ ] **GATE 5 (After `STEP-018`):** Working Streamlit app verified on real, AI-generated, uncropped, and invalid inputs.
 - [ ] **GATE 6 (After `STEP-020`):** 17-section PDF report submitted by **Monday, 14 Dec 2026**; slides ready with all 5 student IDs on title & every footer; AI usage strictly `< 25%`.
