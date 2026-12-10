@@ -9,6 +9,12 @@ from typing import Optional
 import gradio as gr
 from PIL import Image
 
+try:
+    import spaces
+    gpu_decorator = spaces.GPU(duration=30)
+except ImportError:
+    gpu_decorator = lambda fn: fn
+
 APP_DIR = Path(__file__).resolve().parent
 if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
@@ -23,6 +29,7 @@ ENGINE = EKYCForensicEngine(config=CFG, device="cpu")
 DEMO_DIR = APP_DIR / "demo_samples"
 
 
+@gpu_decorator
 def analyze_portrait(
     file_path: Optional[str],
     mode: str,
