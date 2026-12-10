@@ -1,1 +1,2 @@
 exp_id,step_id,model_name,family,pretrained,resolution,augmentation,optimizer,lr,epochs,batch_size,val_acc,val_f1,val_auc,test_acc,test_f1,test_auc,notes
+EXP-M1,STEP-007,RBF-SVM (FFT+LBP+Color),Traditional CV,No,200x200,none,sklearn (RF/RBF-SVM),n/a,n/a,n/a,0.7441,0.7324,0.8203,0.7439,0.732,0.8177,46 FFT+LBP+Color+Grad features; 15k train / 7.5k full test; CPU 18.91 ms/img
