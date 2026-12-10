@@ -3,8 +3,7 @@ title: e-KYC AI Face Verification (GROUP 08)
 emoji: 🛡️
 colorFrom: green
 colorTo: blue
-sdk: streamlit
-sdk_version: 1.41.1
+sdk: gradio
 app_file: app.py
 pinned: false
 license: mit
