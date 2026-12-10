@@ -4,7 +4,7 @@ torchvision>=0.17.0
 timm>=1.0.7
 
 # Image Processing, Face Detection & Augmentation
-opencv-python-headless>=4.9.0
+opencv-python-headless>=4.9.0,<5.0
 Pillow>=10.3.0
 albumentations>=1.4.0
 scikit-image>=0.22.0
