@@ -1,0 +1,7 @@
+ablation,config,eval_split,acc,f1,roc_auc
+ABL-1A: Robustness Augmentation,Without Robust Aug (OPT-1),Clean Test (7.5k),0.9375,0.9373,0.981
+ABL-1A: Robustness Augmentation,Without Robust Aug (OPT-1),Degraded Test (JPEG+Blur),0.5633,0.6939,0.7105
+ABL-1A: Robustness Augmentation,With Robust Aug (OPT-2),Clean Test (7.5k),0.934,0.9333,0.9796
+ABL-1A: Robustness Augmentation,With Robust Aug (OPT-2),Degraded Test (JPEG+Blur),0.5576,0.6908,0.7089
+ABL-1B: Unseen-Generator Hold-Out,Trained on 11 Seen Gens (Val),Seen-11 Val (6.3k),0.9433,0.943,0.9857
+ABL-1B: Unseen-Generator Hold-Out,Evaluated on Unseen SD + StyleGAN3,Unseen-2 Test (7.7k),0.5676,0.2989,0.6168

@@ -1,0 +1,48 @@
+{
+  "exp_id": "EXP-OPT2",
+  "step_id": "STEP-012",
+  "model_name": "ResNet-50 (OPT-2: AdamW + CosineLR + Robust Aug)",
+  "val": {
+    "threshold": 0.5,
+    "accuracy": 0.9288,
+    "precision": 0.9391,
+    "recall": 0.9171,
+    "f1": 0.928,
+    "roc_auc": 0.9783,
+    "tn": 3527,
+    "fp": 223,
+    "fn": 311,
+    "tp": 3439,
+    "loss": 0.263,
+    "best_epoch": 7
+  },
+  "test_clean": {
+    "threshold": 0.5,
+    "accuracy": 0.934,
+    "precision": 0.9436,
+    "recall": 0.9232,
+    "f1": 0.9333,
+    "roc_auc": 0.9796,
+    "tn": 3543,
+    "fp": 207,
+    "fn": 288,
+    "tp": 3462,
+    "loss": 0.255
+  },
+  "test_degraded_jpeg60_blur": {
+    "threshold": 0.5,
+    "accuracy": 0.5576,
+    "precision": 0.5309,
+    "recall": 0.9883,
+    "f1": 0.6908,
+    "roc_auc": 0.7089,
+    "tn": 476,
+    "fp": 3274,
+    "fn": 44,
+    "tp": 3706
+  },
+  "before_opt1_clean_f1": 0.9373,
+  "before_opt1_degraded_f1": 0.6939,
+  "degraded_f1_gain": -0.0031,
+  "built_utc": "2026-12-10T09:18:14.721965+00:00"
+}

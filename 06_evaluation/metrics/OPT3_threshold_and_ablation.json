@@ -1,0 +1,78 @@
+{
+  "exp_id": "EXP-OPT3",
+  "step_id": "STEP-013",
+  "t_best_f1": 0.49,
+  "t_low_fpr": 0.75,
+  "test_at_050": {
+    "threshold": 0.5,
+    "accuracy": 0.934,
+    "precision": 0.9436,
+    "recall": 0.9232,
+    "f1": 0.9333,
+    "roc_auc": 0.9796,
+    "tn": 3543,
+    "fp": 207,
+    "fn": 288,
+    "tp": 3462
+  },
+  "test_at_best_f1": {
+    "threshold": 0.49,
+    "accuracy": 0.9337,
+    "precision": 0.9416,
+    "recall": 0.9248,
+    "f1": 0.9331,
+    "roc_auc": 0.9796,
+    "tn": 3535,
+    "fp": 215,
+    "fn": 282,
+    "tp": 3468
+  },
+  "test_at_low_fpr": {
+    "threshold": 0.75,
+    "accuracy": 0.9268,
+    "precision": 0.9714,
+    "recall": 0.8795,
+    "f1": 0.9232,
+    "roc_auc": 0.9796,
+    "tn": 3653,
+    "fp": 97,
+    "fn": 452,
+    "tp": 3298
+  },
+  "ablation_unseen_gen": {
+    "held_out_generators": [
+      "stable_diffusion",
+      "stylegan3"
+    ],
+    "val_seen_11gen": {
+      "threshold": 0.5,
+      "accuracy": 0.9433,
+      "precision": 0.9478,
+      "recall": 0.9382,
+      "f1": 0.943,
+      "roc_auc": 0.9857,
+      "tn": 3010,
+      "fp": 164,
+      "fn": 196,
+      "tp": 2977,
+      "loss": 0.231,
+      "best_epoch": 5
+    },
+    "test_unseen_2gen": {
+      "threshold": 0.5,
+      "accuracy": 0.5676,
+      "precision": 0.7895,
+      "recall": 0.1843,
+      "f1": 0.2989,
+      "roc_auc": 0.6168,
+      "tn": 3657,
+      "fp": 189,
+      "fn": 3137,
+      "tp": 709,
+      "loss": 1.4166
+    },
+    "stable_diffusion_unseen_recall": 0.0868,
+    "stylegan3_unseen_recall": 0.2819
+  },
+  "built_utc": "2026-12-10T09:35:24.227086+00:00"
+}

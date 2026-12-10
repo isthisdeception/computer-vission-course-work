@@ -1,0 +1,8 @@
+optimization,stage,test_condition,acc,precision,recall,f1,roc_auc
+OPT-1: Optimizer & LR Schedule,"Before (M2b Adam 1e-4, 5 ep)",Clean Test,0.9131,0.9096,0.9173,0.9134,0.9726
+OPT-1: Optimizer & LR Schedule,"After (AdamW 2e-4 + CosineLR + LS, 7 ep)",Clean Test,0.9375,0.9397,0.9349,0.9373,0.981
+OPT-2: Robustness Augmentation,Before (OPT-1 Basic Flip Only),Degraded (JPEG q=60 + Blur),0.5633,0.5342,0.9899,0.6939,0.7105
+OPT-2: Robustness Augmentation,After (OPT-2 JPEG + Blur + Jitter Aug),Degraded (JPEG q=60 + Blur),0.5576,0.5309,0.9883,0.6908,0.7089
+OPT-3: e-KYC Threshold Calibration,Before (Default t=0.50),Clean Test (OPT-2),0.934,0.9436,0.9232,0.9333,0.9796
+OPT-3: e-KYC Threshold Calibration,After (Calibrated Best-F1 t=0.490),Clean Test (OPT-2),0.9337,0.9416,0.9248,0.9331,0.9796
+OPT-3: e-KYC Threshold Calibration,After (Low-FPR<=3% t=0.750),Clean Test (OPT-2),0.9268,0.9714,0.8795,0.9232,0.9796
