@@ -18,10 +18,10 @@ Update each row immediately after completing a step's Verification Checklist and
 | `STEP-008` | M4 (Due **Thu, 03 Dec**) | Model 2 (CNN): ResNet-50 Frozen Baseline vs. Fine-Tuned | M3 Mymuna Ibnat Priota | Nov 30 | `DONE` | Frozen F1=0.7702 -> Fine-Tuned F1=0.9134 AUC=0.9726 (2026-12-10) |
 | `STEP-009` | M4 (Due **Thu, 03 Dec**) | Model 3 (Lightweight CNN): EfficientNet-B0 | M3 Mymuna Ibnat Priota | Dec 01 | `DONE` | Test F1=0.8896 AUC=0.9595 (15.3 MB, 2026-12-10) |
 | `STEP-010` | M4 (Due **Thu, 03 Dec**) | Model 4 (Vision Transformer): ViT-B/16 & 4-Model Baseline Table | M3 Mymuna Ibnat Priota | Dec 02–03 | `DONE` | ViT Test F1=0.9058 AUC=0.9695 + table01 & fig08 (2026-12-10) |
-| `STEP-011` | M5 (Due **Mon, 07 Dec**) | Optimization 1: Optimizer & Learning Rate Schedule | M4 Odito Al Nafiu | Dec 04 | `PENDING` | — |
-| `STEP-012` | M5 (Due **Mon, 07 Dec**) | Optimization 2: Robustness-Aware Training Augmentation | M4 Odito Al Nafiu | Dec 05 | `PENDING` | — |
-| `STEP-013` | M5 (Due **Mon, 07 Dec**) | Optimization 3 & Controlled Ablation Study | M4 Odito Al Nafiu | Dec 06 | `PENDING` | — |
-| `STEP-014` | M5 (Due **Mon, 07 Dec**) | Final Test Evaluation, Per-Generator Breakdown & Latency | M4 Odito Al Nafiu | Dec 07 | `PENDING` | — |
+| `STEP-011` | M5 (Due **Mon, 07 Dec**) | Optimization 1: Optimizer & Learning Rate Schedule | M4 Odito Al Nafiu | Dec 04 | `IN_PROGRESS` | `04_notebooks/07_optimizations_and_ablation.ipynb` pushed; awaiting Kaggle T4 Run All |
+| `STEP-012` | M5 (Due **Mon, 07 Dec**) | Optimization 2: Robustness-Aware Training Augmentation | M4 Odito Al Nafiu | Dec 05 | `IN_PROGRESS` | `04_notebooks/07_optimizations_and_ablation.ipynb` pushed; awaiting Kaggle T4 Run All |
+| `STEP-013` | M5 (Due **Mon, 07 Dec**) | Optimization 3 & Controlled Ablation Study | M4 Odito Al Nafiu | Dec 06 | `IN_PROGRESS` | `04_notebooks/07_optimizations_and_ablation.ipynb` pushed; awaiting Kaggle T4 Run All |
+| `STEP-014` | M5 (Due **Mon, 07 Dec**) | Final Test Evaluation, Per-Generator Breakdown & Latency | M4 Odito Al Nafiu | Dec 07 | `IN_PROGRESS` | `04_notebooks/07_optimizations_and_ablation.ipynb` pushed; awaiting Kaggle T4 Run All |
 | `STEP-015` | M5 (Due **Mon, 07 Dec**) | Explainability (Grad-CAM + FFT), Error Analysis & Model Selection | M4 Odito Al Nafiu | Dec 07 | `PENDING` | — |
 | `STEP-016` | M6 (Due **Fri, 11 Dec**) | Export Final Model, Face-Crop Engine & Input Validator | M5 Ishrat Jahan | Dec 09 | `PENDING` | — |
 | `STEP-017` | M6 (Due **Fri, 11 Dec**) | Build Streamlit Industry e-KYC Vision Application | M5 Ishrat Jahan | Dec 10–11 | `PENDING` | — |
