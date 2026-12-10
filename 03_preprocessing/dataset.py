@@ -10,11 +10,18 @@ import torch
 from PIL import Image
 from torch.utils.data import DataLoader, Dataset
 
-from .transforms import (
-    get_eval_transforms,
-    get_train_transforms_basic,
-    get_train_transforms_robust,
-)
+try:
+    from .transforms import (
+        get_eval_transforms,
+        get_train_transforms_basic,
+        get_train_transforms_robust,
+    )
+except ImportError:
+    from transforms import (
+        get_eval_transforms,
+        get_train_transforms_basic,
+        get_train_transforms_robust,
+    )
 
 
 class DS0001Dataset(Dataset):
