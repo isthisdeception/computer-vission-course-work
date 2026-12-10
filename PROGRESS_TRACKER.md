@@ -16,7 +16,7 @@ Update each row immediately after completing a step's Verification Checklist and
 | `STEP-006` | M3 (Due **Fri, 27 Nov**) | Preprocessing & Training-Only Augmentation Pipeline | M2 Khadijatul Kobra Keya | Nov 27 | `DONE` | `transforms.py`, `dataset.py`, pytest PASS + `fig06` (2026-11-25) |
 | `STEP-007` | M4 (Due **Thu, 03 Dec**) | Model 1 (Traditional CV Baseline): FFT/DCT + LBP + SVM/RF | M3 Mymuna Ibnat Priota | Nov 29 | `DONE` | RBF-SVM (FFT+LBP+Color) Test F1=0.732 AUC=0.8177 (2026-12-10) |
 | `STEP-008` | M4 (Due **Thu, 03 Dec**) | Model 2 (CNN): ResNet-50 Frozen Baseline vs. Fine-Tuned | M3 Mymuna Ibnat Priota | Nov 30 | `DONE` | Frozen F1=0.7702 -> Fine-Tuned F1=0.9134 AUC=0.9726 (2026-12-10) |
-| `STEP-009` | M4 (Due **Thu, 03 Dec**) | Model 3 (Lightweight CNN): EfficientNet-B0 | M3 Mymuna Ibnat Priota | Dec 01 | `IN_PROGRESS` | `04_notebooks/05_model3_efficientnet_b0.ipynb` pushed; awaiting Kaggle T4 Run All |
+| `STEP-009` | M4 (Due **Thu, 03 Dec**) | Model 3 (Lightweight CNN): EfficientNet-B0 | M3 Mymuna Ibnat Priota | Dec 01 | `DONE` | Test F1=0.8896 AUC=0.9595 (15.3 MB, 2026-12-10) |
 | `STEP-010` | M4 (Due **Thu, 03 Dec**) | Model 4 (Vision Transformer): ViT-B/16 & 4-Model Baseline Table | M3 Mymuna Ibnat Priota | Dec 02–03 | `IN_PROGRESS` | `04_notebooks/06_model4_vit_and_baseline_comparison.ipynb` pushed; awaiting Kaggle T4 Run All |
 | `STEP-011` | M5 (Due **Mon, 07 Dec**) | Optimization 1: Optimizer & Learning Rate Schedule | M4 Odito Al Nafiu | Dec 04 | `PENDING` | — |
 | `STEP-012` | M5 (Due **Mon, 07 Dec**) | Optimization 2: Robustness-Aware Training Augmentation | M4 Odito Al Nafiu | Dec 05 | `PENDING` | — |

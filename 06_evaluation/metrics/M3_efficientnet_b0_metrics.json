@@ -1,0 +1,40 @@
+{
+  "exp_id": "EXP-M3",
+  "step_id": "STEP-009",
+  "model_name": "EfficientNet-B0",
+  "family": "Lightweight CNN",
+  "pretrained": true,
+  "freeze_backbone": false,
+  "params_total": 4010110,
+  "params_trainable": 4010110,
+  "model_size_mb": 15.3,
+  "gpu_ms_per_img": 7.95,
+  "val": {
+    "threshold": 0.5,
+    "accuracy": 0.8889,
+    "precision": 0.9159,
+    "recall": 0.8565,
+    "f1": 0.8852,
+    "roc_auc": 0.9595,
+    "tn": 3455,
+    "fp": 295,
+    "fn": 538,
+    "tp": 3212,
+    "loss": 0.3133,
+    "best_epoch": 5
+  },
+  "test": {
+    "threshold": 0.5,
+    "accuracy": 0.8927,
+    "precision": 0.9161,
+    "recall": 0.8645,
+    "f1": 0.8896,
+    "roc_auc": 0.9595,
+    "tn": 3453,
+    "fp": 297,
+    "fn": 508,
+    "tp": 3242,
+    "loss": 0.317
+  },
+  "built_utc": "2026-12-10T06:15:08.388551+00:00"
+}
