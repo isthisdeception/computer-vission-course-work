@@ -1,2 +1,4 @@
 exp_id,step_id,model_name,family,pretrained,resolution,augmentation,optimizer,lr,epochs,batch_size,val_acc,val_f1,val_auc,test_acc,test_f1,test_auc,notes
-EXP-M1,STEP-007,RBF-SVM (FFT+LBP+Color),Traditional CV,No,200x200,none,sklearn (RF/RBF-SVM),n/a,n/a,n/a,0.7441,0.7324,0.8203,0.7439,0.732,0.8177,46 FFT+LBP+Color+Grad features; 15k train / 7.5k full test; CPU 18.91 ms/img
+EXP-M1,STEP-007,RBF-SVM (FFT+LBP+Color),Traditional CV,No,200x200,none,sklearn (RF/RBF-SVM),,,,0.7441,0.7324,0.8203,0.7439,0.732,0.8177,46 FFT+LBP+Color+Grad features; 15k train / 7.5k full test; CPU 18.91 ms/img
+EXP-M2a,STEP-008,ResNet-50 (Frozen),Classic CNN,ImageNet-1K (Frozen),224x224,basic,Adam,0.001,3.0,64.0,0.7659,0.7667,0.8476,0.7697,0.7702,0.8499,"Linear probe only (4,098 trainable params)"
+EXP-M2b,STEP-008,ResNet-50 (Fine-Tuned),Classic CNN,ImageNet-1K,224x224,basic,Adam,1e-4,5.0,64.0,0.9143,0.9147,0.9735,0.9131,0.9134,0.9726,"Full fine-tuning (23,512,130 params, 89.69 MB, GPU 6.295 ms/img)"

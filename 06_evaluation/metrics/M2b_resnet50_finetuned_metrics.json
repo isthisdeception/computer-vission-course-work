@@ -1,0 +1,40 @@
+{
+  "exp_id": "EXP-M2b",
+  "step_id": "STEP-008",
+  "model_name": "ResNet-50 (Fine-Tuned)",
+  "family": "Classic CNN",
+  "pretrained": true,
+  "freeze_backbone": false,
+  "params_total": 23512130,
+  "params_trainable": 23512130,
+  "model_size_mb": 89.69,
+  "gpu_ms_per_img": 6.295,
+  "val": {
+    "threshold": 0.5,
+    "accuracy": 0.9143,
+    "precision": 0.9104,
+    "recall": 0.9189,
+    "f1": 0.9147,
+    "roc_auc": 0.9735,
+    "tn": 3411,
+    "fp": 339,
+    "fn": 304,
+    "tp": 3446,
+    "loss": 0.2448,
+    "best_epoch": 5
+  },
+  "test": {
+    "threshold": 0.5,
+    "accuracy": 0.9131,
+    "precision": 0.9096,
+    "recall": 0.9173,
+    "f1": 0.9134,
+    "roc_auc": 0.9726,
+    "tn": 3408,
+    "fp": 342,
+    "fn": 310,
+    "tp": 3440,
+    "loss": 0.2505
+  },
+  "built_utc": "2026-12-10T05:38:48.880269+00:00"
+}
