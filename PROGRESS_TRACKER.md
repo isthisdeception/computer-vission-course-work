@@ -17,7 +17,7 @@ Update each row immediately after completing a step's Verification Checklist and
 | `STEP-007` | M4 (Due **Thu, 03 Dec**) | Model 1 (Traditional CV Baseline): FFT/DCT + LBP + SVM/RF | M3 Mymuna Ibnat Priota | Nov 29 | `DONE` | RBF-SVM (FFT+LBP+Color) Test F1=0.732 AUC=0.8177 (2026-12-10) |
 | `STEP-008` | M4 (Due **Thu, 03 Dec**) | Model 2 (CNN): ResNet-50 Frozen Baseline vs. Fine-Tuned | M3 Mymuna Ibnat Priota | Nov 30 | `DONE` | Frozen F1=0.7702 -> Fine-Tuned F1=0.9134 AUC=0.9726 (2026-12-10) |
 | `STEP-009` | M4 (Due **Thu, 03 Dec**) | Model 3 (Lightweight CNN): EfficientNet-B0 | M3 Mymuna Ibnat Priota | Dec 01 | `DONE` | Test F1=0.8896 AUC=0.9595 (15.3 MB, 2026-12-10) |
-| `STEP-010` | M4 (Due **Thu, 03 Dec**) | Model 4 (Vision Transformer): ViT-B/16 & 4-Model Baseline Table | M3 Mymuna Ibnat Priota | Dec 02–03 | `IN_PROGRESS` | `04_notebooks/06_model4_vit_and_baseline_comparison.ipynb` pushed; awaiting Kaggle T4 Run All |
+| `STEP-010` | M4 (Due **Thu, 03 Dec**) | Model 4 (Vision Transformer): ViT-B/16 & 4-Model Baseline Table | M3 Mymuna Ibnat Priota | Dec 02–03 | `DONE` | ViT Test F1=0.9058 AUC=0.9695 + table01 & fig08 (2026-12-10) |
 | `STEP-011` | M5 (Due **Mon, 07 Dec**) | Optimization 1: Optimizer & Learning Rate Schedule | M4 Odito Al Nafiu | Dec 04 | `PENDING` | — |
 | `STEP-012` | M5 (Due **Mon, 07 Dec**) | Optimization 2: Robustness-Aware Training Augmentation | M4 Odito Al Nafiu | Dec 05 | `PENDING` | — |
 | `STEP-013` | M5 (Due **Mon, 07 Dec**) | Optimization 3 & Controlled Ablation Study | M4 Odito Al Nafiu | Dec 06 | `PENDING` | — |
@@ -35,7 +35,7 @@ Update each row immediately after completing a step's Verification Checklist and
 
 - [x] **GATE 1 (After `STEP-002`):** Team charter ratified, repo skeleton pushed, AI usage log active. *(PASS — 2026-11-25)*
 - [x] **GATE 2 (After `STEP-006`):** `DS0001` verified, visual EDA complete, zero-leakage split locked, training-only augmentation verified. *(PASS — 2026-11-25)*
-- [ ] **GATE 3 (After `STEP-010`):** 4 distinct models across 3 families trained & logged reproducibly.
+- [x] **GATE 3 (After `STEP-010`):** 4 distinct models across 3 families trained & logged reproducibly. *(PASS — 2026-12-10)*
 - [ ] **GATE 4 (After `STEP-015`):** 3 optimizations + ablation + test metrics + Grad-CAM + failure cases finalized; winning model selected.
 - [ ] **GATE 5 (After `STEP-018`):** Working Streamlit app verified on real, AI-generated, uncropped, and invalid inputs.
 - [ ] **GATE 6 (After `STEP-020`):** 17-section PDF report submitted by **Monday, 14 Dec 2026**; slides ready with all 5 student IDs on title & every footer; AI usage strictly `< 25%`.

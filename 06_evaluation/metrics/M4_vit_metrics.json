@@ -1,0 +1,40 @@
+{
+  "exp_id": "EXP-M4",
+  "step_id": "STEP-010",
+  "model_name": "ViT-B/16",
+  "family": "Vision Transformer",
+  "pretrained": true,
+  "freeze_backbone": false,
+  "params_total": 85800194,
+  "params_trainable": 85800194,
+  "model_size_mb": 327.3,
+  "gpu_ms_per_img": 18.252,
+  "val": {
+    "threshold": 0.5,
+    "accuracy": 0.9001,
+    "precision": 0.9117,
+    "recall": 0.8861,
+    "f1": 0.8987,
+    "roc_auc": 0.965,
+    "tn": 3428,
+    "fp": 322,
+    "fn": 427,
+    "tp": 3323,
+    "loss": 0.2744,
+    "best_epoch": 4
+  },
+  "test": {
+    "threshold": 0.5,
+    "accuracy": 0.9076,
+    "precision": 0.9242,
+    "recall": 0.888,
+    "f1": 0.9058,
+    "roc_auc": 0.9695,
+    "tn": 3477,
+    "fp": 273,
+    "fn": 420,
+    "tp": 3330,
+    "loss": 0.2515
+  },
+  "built_utc": "2026-12-10T07:26:03.147515+00:00"
+}

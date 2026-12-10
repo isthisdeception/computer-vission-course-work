@@ -1,0 +1,6 @@
+model_id,model_name,family,params_M,size_MB,val_f1,test_acc,test_precision,test_recall,test_f1,test_roc_auc
+M1,RBF-SVM (FFT+LBP+Color),Traditional CV (Handcrafted),0.0,0.0,0.7324,0.7439,0.7676,0.6995,0.732,0.8177
+M2a,ResNet-50 (Frozen Probe),Classic CNN,23.51,89.69,0.7667,0.7697,0.7687,0.7717,0.7702,0.8499
+M2b,ResNet-50 (Fine-Tuned),Classic CNN,23.51,89.69,0.9147,0.9131,0.9096,0.9173,0.9134,0.9726
+M3,EfficientNet-B0,Lightweight CNN,4.01,15.3,0.8852,0.8927,0.9161,0.8645,0.8896,0.9595
+M4,ViT-B/16,Vision Transformer,85.8,327.3,0.8987,0.9076,0.9242,0.888,0.9058,0.9695

@@ -7,3 +7,4 @@ FIG04,06_evaluation/figures/eda/fig04_pixel_brightness_blur_stats.png,STEP-004,S
 FIG05,06_evaluation/figures/eda/fig05_average_fft_spectrum.png,STEP-004,Section 7,Mean 2D FFT log-magnitude spectra and 1D azimuthal radial power profiles,04_notebooks/02_visual_eda.ipynb
 FIG06,06_evaluation/figures/eda/fig06_augmentation_preview.png,STEP-006,Section 8,Preprocessing and strictly training-only robustness augmentation preview,04_notebooks/02_visual_eda.ipynb
 FIG07,06_evaluation/figures/models/fig07_m1_feature_importance.png,STEP-007,Section 9,"Top 15 handcrafted frequency (FFT), texture (LBP), and color/gradient forensic features for M1 baseline",04_notebooks/03_model1_traditional_cv_baseline.ipynb
+FIG08,06_evaluation/figures/models/fig08_baseline_model_comparison.png,STEP-010,Section 9 & 11,"4-model baseline comparison across 3 distinct families (Traditional CV, CNNs, ViT) and validation F1 curves",04_notebooks/06_model4_vit_and_baseline_comparison.ipynb
