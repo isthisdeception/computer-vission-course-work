@@ -22,9 +22,9 @@ Update each row immediately after completing a step's Verification Checklist and
 | `STEP-012` | M5 (Due **Mon, 07 Dec**) | Optimization 2: Robustness-Aware Training Augmentation | M4 Odito Al Nafiu | Dec 05 | `DONE` | Degraded F1 0.6939->0.6908 + fig09 (2026-12-10) |
 | `STEP-013` | M5 (Due **Mon, 07 Dec**) | Optimization 3 & Controlled Ablation Study | M4 Odito Al Nafiu | Dec 06 | `DONE` | Calib t=0.49 + Unseen-Gen F1=0.2989 + table02/03/fig10 (2026-12-10) |
 | `STEP-014` | M5 (Due **Mon, 07 Dec**) | Final Test Evaluation, Per-Generator Breakdown & Latency | M4 Odito Al Nafiu | Dec 07 | `DONE` | table04/05, fig11/12, GPU 6.172ms / CPU 70.38ms (2026-12-10) |
-| `STEP-015` | M5 (Due **Mon, 07 Dec**) | Explainability (Grad-CAM + FFT), Error Analysis & Model Selection | M4 Odito Al Nafiu | Dec 07 | `PENDING` | — |
-| `STEP-016` | M6 (Due **Fri, 11 Dec**) | Export Final Model, Face-Crop Engine & Input Validator | M5 Ishrat Jahan | Dec 09 | `PENDING` | — |
-| `STEP-017` | M6 (Due **Fri, 11 Dec**) | Build Streamlit Industry e-KYC Vision Application | M5 Ishrat Jahan | Dec 10–11 | `PENDING` | — |
+| `STEP-015` | M5 (Due **Mon, 07 Dec**) | Explainability (Grad-CAM + FFT), Error Analysis & Model Selection | M4 Odito Al Nafiu | Dec 07 | `IN_PROGRESS` | `model_selection_and_error_analysis.md` + `08_final_evaluation_and_xai.ipynb` pushed; awaiting 1-min Kaggle Run All |
+| `STEP-016` | M6 (Due **Fri, 11 Dec**) | Export Final Model, Face-Crop Engine & Input Validator | M5 Ishrat Jahan | Dec 09 | `DONE` | `model_config.json`, `validator.py`, `face_detector.py`, `inference.py` + `final_resnet50_ekyc.pt` (2026-12-10) |
+| `STEP-017` | M6 (Due **Fri, 11 Dec**) | Build Streamlit Industry e-KYC Vision Application | M5 Ishrat Jahan | Dec 10–11 | `DONE` | `07_app/app.py` (Upload / Webcam / Demo Gallery + Grad-CAM + FFT + Error Handling) (2026-12-10) |
 | `STEP-018` | M7 (Due **Sun, 13 Dec**) | End-to-End App Testing, Screenshots & Live Demo Rehearsal | M5 Ishrat Jahan + All | Dec 12 | `PENDING` | — |
 | `STEP-019` | M7 (Due **Sun, 13 Dec**) | Compile 17-Section Final Project Report (PDF) & AI Declaration | All 5 Members | Dec 12–13 | `PENDING` | — |
 | `STEP-020` | Final (**Mon, 14 Dec**) | Prepare Presentation Deck (5-ID Footers), Final Audit & Submit | All 5 Members | Dec 13–14 | `PENDING` | — |

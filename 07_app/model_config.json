@@ -1,0 +1,28 @@
+{
+  "project_title": "AI-Generated Face Detection for Digital Identity Verification (e-KYC) and Fraud Prevention",
+  "group": "GROUP 08",
+  "selected_model_arch": "resnet50",
+  "checkpoint_path": "05_models/exported/final_resnet50_ekyc.pt",
+  "img_size": 224,
+  "imagenet_mean": [0.485, 0.456, 0.406],
+  "imagenet_std": [0.229, 0.224, 0.225],
+  "threshold_best_f1": 0.49,
+  "threshold_low_fpr": 0.75,
+  "risk_tiers": {
+    "low_max": 0.35,
+    "high_min": 0.75
+  },
+  "benchmark_metrics": {
+    "test_accuracy": 0.9337,
+    "test_precision": 0.9416,
+    "test_recall": 0.9248,
+    "test_f1": 0.9331,
+    "test_roc_auc": 0.9796,
+    "low_fpr_precision": 0.9714,
+    "low_fpr_recall": 0.8795,
+    "gpu_ms_per_img": 6.172,
+    "cpu_ms_per_img": 70.38,
+    "model_size_mb": 89.69,
+    "params_total": 23512130
+  }
+}
