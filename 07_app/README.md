@@ -1,23 +1,35 @@
-# 07_app — Industry-Oriented Streamlit e-KYC Vision Application (`GROUP 08`)
+# e-KYC AI Face Verification Application (`07_app/`)
 
-Interactive Computer Vision application for **AI-Generated Face Detection in Digital Identity Verification (e-KYC)**.
+Interactive computer vision application for screening authentic human portraits against AI-generated synthetic faces.
 
-## Quick Launch (3 Steps)
+- **Live Deployment (Hugging Face Spaces — Gradio):** https://huggingface.co/spaces/isthisdeception/ekyc-ai-face-verification
+- **Local Web App (Streamlit):** `streamlit run 07_app/app.py`
 
-1. Ensure the trained model weights exist locally at:
-   `05_models/exported/final_resnet50_ekyc.pt` *(downloaded from Kaggle Output of `STEP-011..014`; ignored by Git)*.
-2. Install required packages (if not already installed):
+## Local Setup
+
+1. Place `final_resnet50_ekyc.pt` (~90 MB) inside `05_models/exported/` (available from the [Hugging Face Space files](https://huggingface.co/spaces/isthisdeception/ekyc-ai-face-verification/tree/main)).
+2. Install dependencies from the repository root:
    ```bash
    pip install -r requirements.txt
    ```
-3. Launch the Streamlit application from the repository root:
+3. Run automated tests (8 scenarios covering real faces, AI faces, non-face rejection, corrupt files, and dual thresholds):
+   ```bash
+   pytest -v 07_app/test_app_pipeline.py
+   ```
+4. Launch locally:
    ```bash
    streamlit run 07_app/app.py
    ```
 
-## Application Modules
-- `app.py` — Streamlit UI with **Upload Portrait**, **Live Webcam Capture**, and **Built-In Demo Gallery** tabs, dual e-KYC operating points (`t=0.49` Best-F1 / `t=0.75` Low-FPR), and 4-panel visual forensic breakdown.
-- `validator.py` — Rejects unsupported formats, 0-byte files, >15 MB uploads, corrupted bytes, and <48×48 images without crashing.
-- `face_detector.py` — Automatic OpenCV face detection & 25%-margin cropping to align real-world portraits with the `DS0001` cropped-face domain (plus clean rejection of non-face images).
-- `inference.py` — CPU/GPU ResNet-50 inference engine + native PyTorch **Grad-CAM** (`layer4[-1]`) + **2D FFT** spectrum generator + millisecond latency timer.
-- `model_config.json` — Frozen model metadata, calibrated thresholds, risk tiers, and benchmark metrics.
+## Components
+
+| File | Role |
+|---|---|
+| `app.py` | Local Streamlit interface (Upload, Webcam, Demo Gallery, dual calibrated thresholds) |
+| `hf_space/` | Self-contained Gradio deployment bundle hosted on Hugging Face Spaces |
+| `validator.py` | Rejects unsupported extensions, empty/corrupt files, oversized (>15 MB), and <48×48 images |
+| `face_detector.py` | OpenCV Haar cascade face detector with 25%-margin cropping and non-face rejection |
+| `inference.py` | `ResNet-50` inference engine with native PyTorch Grad-CAM (`layer4[-1]`) and 2D FFT spectrum |
+| `model_config.json` | Frozen thresholds (`t=0.49` Best-F1, `t=0.75` Low-FPR), risk tiers, and benchmark metrics |
+| `test_app_pipeline.py` | 8-scenario automated pytest suite (8/8 PASS, 203–347 ms end-to-end on CPU) |
+| `uat_test_results.md` | Recorded UAT table and verification evidence (`fig16`–`fig18`) |

@@ -1,6 +1,6 @@
 member_no,name,student_id,responsibilities,planned_pct,actual_pct,verified_deliverables
-1,Md Assaduzzaman,0242310005101233,"Industry problem, DS0001 dataset and license review, leak-free splits",20,0,"STEP-001 team charter (completed 2026-11-25)"
-2,Khadijatul Kobra Keya,0242310005101223,"Visual EDA, image preprocessing and training-only augmentation",20,0,"Pending STEP-004 to STEP-006"
-3,Mymuna Ibnat Priota,0242310005101804,"Vision model architectures (4 models across 3 families) and baseline experiments",20,0,"Pending STEP-007 to STEP-010"
-4,Odito Al Nafiu,0242310005101253,"Optimization (3 strategies), controlled ablation, task-specific evaluation and XAI visualizations",20,0,"Pending STEP-011 to STEP-015"
-5,Ishrat Jahan,0242310005101164,"Working Streamlit vision application, face-crop integration, testing and deployment",20,0,"Pending STEP-016 to STEP-018"
+1,Md Assaduzzaman,0242310005101233,"Industry problem, DS0001 dataset and license review, leak-free splits",20,20,"STEP-001 team charter, STEP-003 DS0001 50k audit & index, STEP-005 leak-free 70/15/15 & unseen-gen splits"
+2,Khadijatul Kobra Keya,0242310005101223,"Visual EDA, image preprocessing and training-only augmentation",20,20,"STEP-004 visual EDA (fig01-fig05, eda_report.md), STEP-006 transforms/dataset pipeline, fig06 & 7/7 pytest PASS"
+3,Mymuna Ibnat Priota,0242310005101804,"Vision model architectures (4 models across 3 families) and baseline experiments",20,20,"STEP-007 M1 RBF-SVM, STEP-008 M2a/M2b ResNet-50, STEP-009 M3 EfficientNet-B0, STEP-010 M4 ViT-B/16, table01 & fig08"
+4,Odito Al Nafiu,0242310005101253,"Optimization (3 strategies), controlled ablation, task-specific evaluation and XAI visualizations",20,20,"STEP-011..013 OPT-1..3 & unseen-gen ablation (table02/03, fig09/10), STEP-014..015 table04/05, fig11-fig15 & error analysis"
+5,Ishrat Jahan,0242310005101164,"Working vision application (Streamlit & Gradio), face-crop integration, testing and HF Spaces deployment",20,20,"STEP-016..018 validator, face cropper, ResNet-50 Grad-CAM app, 8/8 pytest PASS, fig16-fig18 & live HF Spaces deploy"
