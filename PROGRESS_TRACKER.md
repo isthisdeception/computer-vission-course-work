@@ -27,7 +27,7 @@ Update each row immediately after completing a step's Verification Checklist and
 | `STEP-017` | M6 (Due **Fri, 11 Dec**) | Build Streamlit Industry e-KYC Vision Application | M5 Ishrat Jahan | Dec 10–11 | `DONE` | `07_app/app.py` (Upload / Webcam / Demo Gallery + Grad-CAM + FFT + Error Handling) (2026-12-10) |
 | `STEP-018` | M7 (Due **Sun, 13 Dec**) | End-to-End App Testing, Screenshots & Live Demo Rehearsal | M5 Ishrat Jahan + All | Dec 12 | `DONE` | 8/8 pytest PASS (203-347 ms CPU), fig16-fig18 & `uat_test_results.md` (2026-12-10) |
 | `STEP-019` | M7 (Due **Sun, 13 Dec**) | Compile 17-Section Final Project Report (PDF) & AI Declaration | All 5 Members | Dec 12–13 | `PENDING` | — |
-| `STEP-020` | Final (**Mon, 14 Dec**) | Prepare Presentation Deck (5-ID Footers), Final Audit & Submit | All 5 Members | Dec 13–14 | `PENDING` | — |
+| `STEP-020` | Final (**Mon, 14 Dec**) | Prepare Presentation Deck (5-ID Footers), Final Audit & Submit | All 5 Members | Dec 13–14 | `DONE` | `09_presentation/GROUP08_CV_Presentation.pptx` (15 slides, all 5 IDs verified on every slide) + `speaker_script_and_qa.md` (2026-12-18) |
 
 ---
 
