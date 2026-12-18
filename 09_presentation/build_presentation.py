@@ -40,7 +40,7 @@ TEXT_DARK = RGBColor(0x1E, 0x29, 0x3B)
 TEXT_MUTED = RGBColor(0x47, 0x55, 0x69)
 
 FONT_FAMILY = "Segoe UI"
-TOTAL_SLIDES = 15
+TOTAL_SLIDES = 16
 
 TEAM = [
     ("Member 1", "Md Assaduzzaman", "0242310005101233", "Problem, DS0001 audit, license & leak-free splits", "20%"),
@@ -250,7 +250,7 @@ def add_presenter_footer(slide, presenter: tuple[str, str], slide_num: int) -> N
     add_rect(slide, 0.50, 7.00, 12.33, 0.015, BORDER)
 
     # Highlighted presenter badge pill (Navy accent bar + crisp teal-tinted highlight box)
-    pill_w = 5.60 if slide_num < 15 else 6.60
+    pill_w = 5.60 if slide_num < TOTAL_SLIDES else 6.60
     add_rect(slide, 0.50, 7.07, pill_w, 0.34, TEAL_LIGHT, border_color=TEAL, rounded=True)
     add_rect(slide, 0.50, 7.07, 0.10, 0.34, TEAL)
 
@@ -267,7 +267,7 @@ def add_presenter_footer(slide, presenter: tuple[str, str], slide_num: int) -> N
     r_name.font.color.rgb = NAVY
 
     r_sep = p.add_run()
-    r_sep.text = "   |   ID: " if slide_num < 15 else "   |   "
+    r_sep.text = "   |   ID: " if slide_num < TOTAL_SLIDES else "   |   "
     r_sep.font.name = FONT_FAMILY
     r_sep.font.size = Pt(9.5)
     r_sep.font.bold = True
@@ -275,8 +275,8 @@ def add_presenter_footer(slide, presenter: tuple[str, str], slide_num: int) -> N
 
     r_id = p.add_run()
     r_id.text = sid
-    r_id.font.name = "Consolas" if slide_num < 15 else FONT_FAMILY
-    r_id.font.size = Pt(10.0 if slide_num < 15 else 9.0)
+    r_id.font.name = "Consolas" if slide_num < TOTAL_SLIDES else FONT_FAMILY
+    r_id.font.size = Pt(10.0 if slide_num < TOTAL_SLIDES else 9.0)
     r_id.font.bold = True
     r_id.font.color.rgb = TEAL
 
@@ -313,56 +313,117 @@ def build_deck() -> None:
     blank = prs.slide_layouts[6]
 
     # ==========================================================================
-    # SLIDE 1 — Clean White Introduction / Title Slide (Topic 1)
+    # SLIDE 1 — Clean White Introduction / Cover Slide (Title, Course & Instructor)
     # ==========================================================================
     s1 = prs.slides.add_slide(blank)
     set_slide_bg(s1, WHITE)
-    # Crisp minimal top accent bar (White-dominant executive design)
     add_rect(s1, 0, 0, 13.333, 0.10, NAVY)
-    add_rect(s1, 0, 0, 3.6, 0.10, TEAL)
+    add_rect(s1, 0, 0, 3.8, 0.10, TEAL)
 
-    add_rect(s1, 0.55, 0.42, 4.35, 0.34, TEAL_LIGHT, border_color=TEAL, rounded=True)
-    add_textbox(s1, 0.62, 0.46, 4.20, 0.26, "FALL 2026  |  COMPUTER VISION PROJECT  |  GROUP 08", size=9.0, bold=True, color=TEAL, align=PP_ALIGN.CENTER)
-
+    # University / Department eyebrow
     add_textbox(
-        s1, 0.55, 0.90, 12.2, 1.28,
+        s1, 0.60, 0.44, 12.1, 0.30,
+        "DAFFODIL INTERNATIONAL UNIVERSITY  ·  DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING",
+        size=10.0, bold=True, color=TEAL,
+    )
+    add_rect(s1, 0.60, 0.80, 4.35, 0.34, TEAL_LIGHT, border_color=TEAL, rounded=True)
+    add_textbox(s1, 0.68, 0.84, 4.20, 0.26, "FALL 2026  |  COMPUTER VISION PROJECT  |  GROUP 08", size=9.0, bold=True, color=TEAL, align=PP_ALIGN.CENTER)
+
+    # Main Project Title
+    add_textbox(
+        s1, 0.60, 1.38, 12.1, 1.48,
         "AI-Generated Face Detection for Digital Identity\nVerification (e-KYC) and Fraud Prevention",
-        size=31, bold=True, color=NAVY,
+        size=34, bold=True, color=NAVY,
     )
     add_textbox(
-        s1, 0.55, 2.22, 12.2, 0.42,
+        s1, 0.60, 2.94, 12.1, 0.42,
         "Industry Domain: Cybersecurity (Finance & Banking e-KYC Fraud Defense)   ·   "
-        "Dataset: DS0001 (ArtiFact 50,000 Faces, 13 Generators, MIT License)",
-        size=11.5, bold=False, color=TEXT_MUTED,
+        "Single Multi-Generator Dataset: DS0001 (ArtiFact 50,000 Faces, 13 Generators, MIT License)",
+        size=11.5, color=TEXT_MUTED,
     )
-    add_rect(s1, 0.55, 2.70, 12.23, 0.02, BORDER)
+    add_rect(s1, 0.60, 3.48, 12.13, 0.02, BORDER)
 
-    # Clean 5-Member Roster Table on White Canvas
-    add_table(
-        s1, 0.55, 2.88, 12.23, 2.80,
-        headers=["Role", "Student Full Name", "Full Student ID", "Primary Technical Ownership"],
-        rows=[(m[0], m[1], m[2], m[3]) for m in TEAM],
-        col_widths=[1.25, 3.10, 2.40, 5.48],
-        font_size=10.5,
-        header_bg=NAVY,
-    )
+    # Two clean executive cards on white canvas: Course Information & Course Instructor
+    add_rect(s1, 0.60, 3.76, 5.90, 2.86, BG_LIGHT, border_color=BORDER, rounded=True)
+    add_rect(s1, 0.60, 3.76, 5.90, 0.42, NAVY)
+    add_textbox(s1, 0.80, 3.83, 5.50, 0.28, "COURSE INFORMATION", size=10.5, bold=True, color=WHITE)
+    add_bullets(s1, 0.78, 4.32, 5.54, 2.20, [
+        ("Course:", "Computer Vision (Project-Based Assignment & Presentation)"),
+        ("Semester:", "Fall 2026"),
+        ("Group:", "GROUP 08 (5 Students)"),
+        ("Department:", "Department of Computer Science and Engineering"),
+        ("Faculty:", "Faculty of Science and Information Technology"),
+        ("University:", "Daffodil International University"),
+    ], size=10.5, space_after=5.0)
 
-    # Subtle light links strip on White Canvas
-    add_rect(s1, 0.55, 5.92, 12.23, 0.78, BG_LIGHT, border_color=BORDER, rounded=True)
-    add_rect(s1, 0.55, 5.92, 0.10, 0.78, TEAL)
-    add_textbox(
-        s1, 0.80, 6.00, 11.80, 0.62,
-        f"Live App (Hugging Face Spaces):  {LIVE_URL}\n"
-        f"Source Code & Reproducible Evidence:  {REPO_URL}",
-        size=10.0, bold=False, color=NAVY,
-    )
+    add_rect(s1, 6.83, 3.76, 5.90, 2.86, BG_LIGHT, border_color=TEAL, rounded=True)
+    add_rect(s1, 6.83, 3.76, 5.90, 0.42, TEAL)
+    add_textbox(s1, 7.03, 3.83, 5.50, 0.28, "COURSE INSTRUCTOR", size=10.5, bold=True, color=WHITE)
+    add_textbox(s1, 7.03, 4.32, 5.50, 0.36, "Mr. Md. Shahriar Shakil", size=16.5, bold=True, color=NAVY)
+    add_textbox(s1, 7.03, 4.68, 5.50, 0.28, "Lecturer (Senior Scale)", size=11.0, bold=True, color=TEAL)
+    add_bullets(s1, 7.01, 5.05, 5.54, 1.48, [
+        ("Department:", "Department of Computer Science and Engineering"),
+        ("Faculty:", "Faculty of Science and Information Technology"),
+        ("Institution:", "Daffodil International University"),
+        ("E-mail:", "shakil.cse@diu.edu.bd"),
+    ], size=10.2, space_after=4.5, lead_color=TEAL)
     add_presenter_footer(s1, M1, 1)
 
     # ==========================================================================
-    # SLIDE 2 — Industry Problem, Objectives & Proposed CV Solution (Topic 2)
+    # SLIDE 2 — Team Members & Presentation Overview (Topic 1)
+    # ==========================================================================
+    s2_team = prs.slides.add_slide(blank)
+    add_header(s2_team, "Topic 1 · Team Roster & Contents", "GROUP 08 Team Members & Presentation Contents", M1, 2)
+
+    add_textbox(s2_team, 0.50, 1.08, 12.33, 0.28, "Project Team Roster (GROUP 08 — Exactly 5 Members)", size=12.5, bold=True, color=NAVY)
+    add_table(
+        s2_team, 0.50, 1.40, 12.33, 2.60,
+        headers=["Role", "Student Full Name", "Full Student ID", "Primary Technical Ownership", "Slides"],
+        rows=[
+            ("Member 1", "Md Assaduzzaman", "0242310005101233", "Industry problem, DS0001 audit, MIT license & leak-free splits", "1–4"),
+            ("Member 2", "Khadijatul Kobra Keya", "0242310005101223", "Visual EDA (fig01–05), preprocessing & training-only augmentation", "5–6"),
+            ("Member 3", "Mymuna Ibnat Priota", "0242310005101804", "4 vision models across 3 families (M1–M4) & baseline benchmark", "7–8"),
+            ("Member 4", "Odito Al Nafiu", "0242310005101253", "OPT-1..3, ablations, 13-gen eval, Grad-CAM, FFT & failure analysis", "9–13"),
+            ("Member 5", "Ishrat Jahan", "0242310005101164", "Streamlit/Gradio e-KYC app, face-crop, 8/8 UAT & HF Spaces deploy", "14–15"),
+        ],
+        col_widths=[1.15, 2.75, 2.15, 5.28, 1.00],
+        font_size=10.0,
+        header_bg=NAVY,
+        right_align_cols={4},
+    )
+
+    # Presentation Contents / Roadmap Cards (5 clean blocks)
+    add_textbox(s2_team, 0.50, 4.16, 12.33, 0.28, "Presentation Contents & Structure", size=12.5, bold=True, color=NAVY)
+    agenda = [
+        ("01 · Problem & Data", "Slides 3–4\ne-KYC fraud threat,\nKPIs & DS0001 50k", NAVY),
+        ("02 · EDA & Splits", "Slides 5–6\nBlur/FFT forensics,\n70/15/15 splits & aug", NAVY_MID),
+        ("03 · 4 Vision Models", "Slides 7–8\nTraditional CV, CNNs\n& ViT-B/16 baseline", TEAL),
+        ("04 · Opt, Abl & XAI", "Slides 9–13\nOPT-1..3, unseen-gen,\nGrad-CAM & errors", BLUE),
+        ("05 · Live App & Gov", "Slides 14–16\nHF Spaces live demo,\nimpact & AI policy", TEAL),
+    ]
+    ax = 0.50
+    for idx, (atitle, abody, acol) in enumerate(agenda):
+        add_rect(s2_team, ax, 4.50, 2.34, 1.48, WHITE, border_color=acol, rounded=True)
+        add_rect(s2_team, ax, 4.50, 2.34, 0.36, acol)
+        add_textbox(s2_team, ax + 0.06, 4.54, 2.22, 0.28, atitle, size=9.6, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
+        add_textbox(s2_team, ax + 0.08, 4.92, 2.18, 0.98, abody, size=9.3, color=TEXT_DARK, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
+        ax += 2.50
+
+    # Live URLs Bar
+    add_rect(s2_team, 0.50, 6.14, 12.33, 0.72, WHITE, border_color=TEAL, rounded=True)
+    add_rect(s2_team, 0.50, 6.14, 0.10, 0.72, TEAL)
+    add_textbox(
+        s2_team, 0.72, 6.20, 11.95, 0.60,
+        f"Live App (Hugging Face Spaces):  {LIVE_URL}\n"
+        f"Source Code & Full Reproducible Evidence:  {REPO_URL}",
+        size=9.8, bold=False, color=NAVY,
+    )
+
+    # ==========================================================================
+    # SLIDE 3 — Industry Problem, Objectives & Proposed CV Solution (Topic 2)
     # ==========================================================================
     s2 = prs.slides.add_slide(blank)
-    add_header(s2, "Topic 2 · Industry Motivation & Architecture", "Industry Problem, Stakeholders & Proposed e-KYC Solution", M1, 2)
+    add_header(s2, "Topic 2 · Industry Motivation & Architecture", "Industry Problem, Stakeholders & Proposed e-KYC Solution", M1, 3)
 
     add_rect(s2, 0.50, 1.12, 6.05, 3.40, WHITE, border_color=BORDER, rounded=True)
     add_textbox(s2, 0.70, 1.24, 5.65, 0.32, "Real-World Cybersecurity Problem (e-KYC Fraud)", size=13.5, bold=True, color=NAVY)
@@ -412,7 +473,7 @@ def build_deck() -> None:
     # SLIDE 3 — Dataset, License & Sample Visualizations (Topic 3)
     # ==========================================================================
     s3 = prs.slides.add_slide(blank)
-    add_header(s3, "Topic 3 · Dataset & Annotations", "Dataset Overview: DS0001 (ArtiFact Face Subset — 50,000 Images)", M1, 3)
+    add_header(s3, "Topic 3 · Dataset & Annotations", "Dataset Overview: DS0001 (ArtiFact Face Subset — 50,000 Images)", M1, 4)
 
     add_table(
         s3, 0.50, 1.12, 5.75, 4.35,
@@ -448,7 +509,7 @@ def build_deck() -> None:
     # SLIDE 4 — Visual EDA (Topic 3 & 4)
     # ==========================================================================
     s4 = prs.slides.add_slide(blank)
-    add_header(s4, "Topic 3 · Visual Exploratory Data Analysis", "Class Balance, 13-Generator Spread & Environmental Variations", M2, 4)
+    add_header(s4, "Topic 3 · Visual Exploratory Data Analysis", "Class Balance, 13-Generator Spread & Environmental Variations", M2, 5)
 
     add_image_fit(s4, FIG / "eda/fig01_class_generator_distribution.png", 0.50, 1.10, 7.25, 2.85)
     add_image_fit(s4, FIG / "eda/fig03_environmental_variations.png", 0.50, 4.08, 7.25, 2.80)
@@ -469,7 +530,7 @@ def build_deck() -> None:
     # SLIDE 5 — Frequency Forensics, Splits & Augmentation (Topic 4)
     # ==========================================================================
     s5 = prs.slides.add_slide(blank)
-    add_header(s5, "Topic 4 · Preprocessing, Augmentation & Splits", "Spectral Forensics, Leak-Free Splits & Training-Only Augmentation", M2, 5)
+    add_header(s5, "Topic 4 · Preprocessing, Augmentation & Splits", "Spectral Forensics, Leak-Free Splits & Training-Only Augmentation", M2, 6)
 
     add_image_fit(s5, FIG / "eda/fig05_average_fft_spectrum.png", 0.50, 1.10, 12.33, 2.45)
     add_textbox(
@@ -494,7 +555,7 @@ def build_deck() -> None:
     # SLIDE 6 — Vision Architectures (Topic 5)
     # ==========================================================================
     s6 = prs.slides.add_slide(blank)
-    add_header(s6, "Topic 5 · Vision Architectures & Baselines", "4 Meaningful Vision Models Across 3 Distinct Architectural Families", M3, 6)
+    add_header(s6, "Topic 5 · Vision Architectures & Baselines", "4 Meaningful Vision Models Across 3 Distinct Architectural Families", M3, 7)
 
     cards = [
         ("FAMILY 1 · TRADITIONAL CV", "M1: Handcrafted Forensics", NAVY, [
@@ -535,7 +596,7 @@ def build_deck() -> None:
     # SLIDE 7 — Baseline Model Comparison (Topic 6)
     # ==========================================================================
     s7 = prs.slides.add_slide(blank)
-    add_header(s7, "Topic 6 · Baseline Model Comparison", "Baseline Benchmark: Traditional CV vs. CNNs vs. ViT-B/16", M3, 7)
+    add_header(s7, "Topic 6 · Baseline Model Comparison", "Baseline Benchmark: Traditional CV vs. CNNs vs. ViT-B/16", M3, 8)
 
     add_table(
         s7, 0.50, 1.08, 12.33, 2.28,
@@ -568,7 +629,7 @@ def build_deck() -> None:
     # SLIDE 8 — Optimization Experiments (Topic 5 & 6)
     # ==========================================================================
     s8 = prs.slides.add_slide(blank)
-    add_header(s8, "Topic 5 & 6 · Optimization Before / After", "Three Controlled Optimizations on Winning ResNet-50 Backbone", M4, 8)
+    add_header(s8, "Topic 5 & 6 · Optimization Before / After", "Three Controlled Optimizations on Winning ResNet-50 Backbone", M4, 9)
 
     add_table(
         s8, 0.50, 1.08, 12.33, 2.48,
@@ -594,7 +655,7 @@ def build_deck() -> None:
     # SLIDE 9 — Ablations & Confusion Matrices (Topic 6)
     # ==========================================================================
     s9 = prs.slides.add_slide(blank)
-    add_header(s9, "Topic 6 · Controlled Ablation & Quantitative Evaluation", "Ablation Studies, Confusion Matrices & Hardware Speed", M4, 9)
+    add_header(s9, "Topic 6 · Controlled Ablation & Quantitative Evaluation", "Ablation Studies, Confusion Matrices & Hardware Speed", M4, 10)
 
     add_textbox(s9, 0.50, 1.08, 6.30, 0.28, "Controlled Ablation Studies (ABL-1A & ABL-1B)", size=12.0, bold=True, color=NAVY)
     add_table(
@@ -630,7 +691,7 @@ def build_deck() -> None:
     # SLIDE 10 — Per-Generator Breakdown (Topic 6 & 7)
     # ==========================================================================
     s10 = prs.slides.add_slide(blank)
-    add_header(s10, "Topic 6 & 7 · Granular Generalization", "Per-Generator Detection Rate Across All 13 Synthetic Generators", M4, 10)
+    add_header(s10, "Topic 6 & 7 · Granular Generalization", "Per-Generator Detection Rate Across All 13 Synthetic Generators", M4, 11)
 
     add_image_fit(s10, FIG / "eval/fig12_per_generator_performance.png", 0.50, 1.10, 7.65, 5.75)
 
@@ -647,7 +708,7 @@ def build_deck() -> None:
     # SLIDE 11 — Explainability (Topic 7)
     # ==========================================================================
     s11 = prs.slides.add_slide(blank)
-    add_header(s11, "Topic 7 · Model Explainability (XAI)", "Visual Explanations: Grad-CAM Spatial Attention & 2D FFT Spectra", M4, 11)
+    add_header(s11, "Topic 7 · Model Explainability (XAI)", "Visual Explanations: Grad-CAM Spatial Attention & 2D FFT Spectra", M4, 12)
 
     add_image_fit(s11, FIG / "xai/fig13_gradcam_correct_predictions.png", 0.50, 1.10, 5.65, 5.45)
     add_textbox(s11, 0.50, 6.60, 5.65, 0.30, "Fig 13: Native PyTorch Grad-CAM (layer4[-1]) on correctly classified Real & AI faces.", size=8.6, italic=True, color=TEXT_MUTED, align=PP_ALIGN.CENTER)
@@ -666,7 +727,7 @@ def build_deck() -> None:
     # SLIDE 12 — Failure Cases (Topic 7)
     # ==========================================================================
     s12 = prs.slides.add_slide(blank)
-    add_header(s12, "Topic 7 · Error Analysis", "Failure-Case Analysis: False Positives & False Negatives", M4, 12)
+    add_header(s12, "Topic 7 · Error Analysis", "Failure-Case Analysis: False Positives & False Negatives", M4, 13)
 
     add_image_fit(s12, FIG / "xai/fig14_failure_cases_fp_fn.png", 0.50, 1.10, 5.75, 5.45)
     add_textbox(s12, 0.50, 6.60, 5.75, 0.30, "Fig 14: Top 4 hardest False Positives (top) & top 4 False Negatives across generators (bottom).", size=8.5, italic=True, color=TEXT_MUTED, align=PP_ALIGN.CENTER)
@@ -702,7 +763,7 @@ def build_deck() -> None:
     # SLIDE 13 — Working App Demo (Topic 8)
     # ==========================================================================
     s13 = prs.slides.add_slide(blank)
-    add_header(s13, "Topic 8 · Live Working Vision Application", "Deployed e-KYC App (Hugging Face Spaces + Streamlit)", M5, 13)
+    add_header(s13, "Topic 8 · Live Working Vision Application", "Deployed e-KYC App (Hugging Face Spaces + Streamlit)", M5, 14)
 
     add_rect(s13, 0.50, 1.08, 12.33, 0.62, NAVY, rounded=True)
     add_textbox(
@@ -731,7 +792,7 @@ def build_deck() -> None:
     # SLIDE 14 — Benefits, Limitations & Improvements (Topic 9)
     # ==========================================================================
     s14 = prs.slides.add_slide(blank)
-    add_header(s14, "Topic 9 · Industry Impact & Roadmap", "Industry Benefits, Validated Limitations & Future Improvements", M5, 14)
+    add_header(s14, "Topic 9 · Industry Impact & Roadmap", "Industry Benefits, Validated Limitations & Future Improvements", M5, 15)
 
     cols = [
         ("INDUSTRY BENEFITS", TEAL, [
@@ -765,7 +826,7 @@ def build_deck() -> None:
     # SLIDE 15 — Contributions & AI Usage Declaration (Topic 10)
     # ==========================================================================
     s15 = prs.slides.add_slide(blank)
-    add_header(s15, "Topic 10 · Governance & Compliance", "Individual Team Member Contributions & AI Usage Declaration", ALL5, 15)
+    add_header(s15, "Topic 10 · Governance & Compliance", "Individual Team Member Contributions & AI Usage Declaration", ALL5, 16)
 
     add_textbox(s15, 0.50, 1.08, 7.65, 0.30, "Verified Team Member Contributions (GROUP 08 — Total = 100%)", size=12.5, bold=True, color=NAVY)
     add_table(
@@ -813,10 +874,13 @@ def build_deck() -> None:
     for i, sl in enumerate(verify_prs.slides, 1):
         txt = "\n".join(shp.text_frame.text for shp in sl.shapes if shp.has_text_frame)
         assert "Speaker:" not in txt, f"Slide {i} still has Speaker: box!"
+    # Verify Slide 1 has Instructor info & Slide 2 has all 5 IDs
     s1_txt = "\n".join(shp.text_frame.text for shp in verify_prs.slides[0].shapes if shp.has_text_frame)
+    assert "Shahriar Shakil" in s1_txt, "Slide 1 missing Course Instructor name!"
+    s2_tbl_txt = "\n".join(cell.text for shp in verify_prs.slides[1].shapes if shp.has_table for row in shp.table.rows for cell in row.cells)
     for m in TEAM:
-        assert m[2] in s1_txt or any(m[2] in cell.text for shp in verify_prs.slides[0].shapes if shp.has_table for row in shp.table.rows for cell in row.cells)
-    print(f"[PASS] Saved {OUT_PPTX} ({TOTAL_SLIDES} slides) — clean white Slide 1, zero 'Speaker:' boxes, highlighted presenter footers verified!")
+        assert m[2] in s2_tbl_txt, f"Slide 2 missing student ID {m[2]}!"
+    print(f"[PASS] Saved {OUT_PPTX} ({TOTAL_SLIDES} slides) — White Title Slide (Course & Instructor) + Team & Agenda Slide verified!")
 
 
 if __name__ == "__main__":

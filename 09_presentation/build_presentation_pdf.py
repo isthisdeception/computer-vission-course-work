@@ -35,7 +35,7 @@ ALL5 = ("GROUP 08 — All 5 Members", "Md Assaduzzaman · Keya · Priota · Nafi
 
 LIVE_URL = "https://huggingface.co/spaces/isthisdeception/ekyc-ai-face-verification"
 REPO_URL = "https://github.com/isthisdeception/computer-vission-course-work"
-TOTAL = 15
+TOTAL = 16
 
 
 def img_uri(rel_path: str) -> str:
@@ -46,7 +46,7 @@ def img_uri(rel_path: str) -> str:
 
 def footer_html(presenter: tuple[str, str], num: int) -> str:
     name, sid = presenter
-    if num < 15:
+    if num < TOTAL:
         badge = f'<span class="p-name">{name}</span><span class="p-sep">|</span><span class="p-id">ID: {sid}</span>'
     else:
         badge = f'<span class="p-name">{name}</span><span class="p-sep">|</span><span class="p-id-sm">{sid}</span>'
@@ -67,34 +67,83 @@ def header_html(kicker: str, title: str) -> str:
 
 
 def build_html() -> str:
-    team_rows_s1 = "".join(
-        f"<tr><td><b>{m[0]}</b></td><td><b>{m[1]}</b></td><td class='mono'>{m[2]}</td><td>{m[3]}</td></tr>"
-        for m in TEAM
+    team_slide_rows = "".join(
+        f"<tr><td><b>{m[0]}</b></td><td><b>{m[1]}</b></td><td class='mono'>{m[2]}</td><td>{m[3]}</td><td class='num'><b>{sl}</b></td></tr>"
+        for m, sl in zip(TEAM, ["1–4", "5–6", "7–8", "9–13", "14–15"])
     )
 
     slides = [
-        # SLIDE 1 — Clean White Introduction / Title Slide
+        # SLIDE 1 — Clean White Introduction / Cover Slide (Title, Course & Instructor ONLY)
         f"""
         <section class="slide hero-white">
-          <div class="top-bar tall"><div class="top-bar-accent" style="width:3.6in;"></div></div>
+          <div class="top-bar tall"><div class="top-bar-accent" style="width:3.8in;"></div></div>
           <div class="hero-inner">
+            <div class="uni-eyebrow">DAFFODIL INTERNATIONAL UNIVERSITY &nbsp;·&nbsp; DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING</div>
             <div class="hero-badge">FALL 2026 &nbsp;|&nbsp; COMPUTER VISION PROJECT &nbsp;|&nbsp; GROUP 08</div>
             <div class="hero-title">AI-Generated Face Detection for Digital Identity<br>Verification (e-KYC) and Fraud Prevention</div>
             <div class="hero-sub">Industry Domain: <b>Cybersecurity (Finance &amp; Banking e-KYC Fraud Defense)</b> &nbsp;·&nbsp; Dataset: <b>DS0001</b> (ArtiFact 50,000 Faces, 13 Generators, MIT License)</div>
             <div class="hero-rule"></div>
-            <table class="tbl compact hero-tbl">
-              <thead><tr><th style="width:11%">Role</th><th style="width:24%">Student Full Name</th><th style="width:20%">Full Student ID</th><th>Primary Technical Ownership</th></tr></thead>
-              <tbody>{team_rows_s1}</tbody>
-            </table>
-            <div class="hero-links">
-              <div><b>Live App (Hugging Face Spaces):</b> &nbsp;<span class="link-val">{LIVE_URL}</span></div>
-              <div><b>Source Code &amp; Reproducible Evidence:</b> &nbsp;<span class="link-val">{REPO_URL}</span></div>
+            <div class="grid-2" style="margin-top:0.08in;flex:1;">
+              <div class="card top-accent" style="background:#F8FAFC;">
+                <div class="card-tag navy">COURSE INFORMATION</div>
+                <ul class="blist" style="margin-top:0.10in;gap:0.09in;">
+                  <li><b>Course:</b> Computer Vision (Project-Based Assignment &amp; Presentation)</li>
+                  <li><b>Semester:</b> Fall 2026</li>
+                  <li><b>Group:</b> GROUP 08 (5 Students)</li>
+                  <li><b>Department:</b> Department of Computer Science and Engineering</li>
+                  <li><b>Faculty:</b> Faculty of Science and Information Technology</li>
+                  <li><b>University:</b> Daffodil International University</li>
+                </ul>
+              </div>
+              <div class="card top-accent border-teal" style="background:#F8FAFC;">
+                <div class="card-tag teal">COURSE INSTRUCTOR</div>
+                <div style="margin-top:0.10in;">
+                  <div style="font-size:17pt;font-weight:700;color:#0F2942;">Mr. Md. Shahriar Shakil</div>
+                  <div style="font-size:11pt;font-weight:700;color:#0D7A5F;margin-top:2px;margin-bottom:0.12in;">Lecturer (Senior Scale)</div>
+                </div>
+                <ul class="blist" style="gap:0.08in;">
+                  <li><b>Department:</b> Department of Computer Science and Engineering</li>
+                  <li><b>Faculty:</b> Faculty of Science and Information Technology</li>
+                  <li><b>Institution:</b> Daffodil International University</li>
+                  <li><b>E-mail:</b> <span class="mono">shakil.cse@diu.edu.bd</span></li>
+                </ul>
+              </div>
             </div>
           </div>
           {footer_html(M1, 1)}
         </section>""",
 
-        # SLIDE 2 — Industry Problem & Architecture
+        # SLIDE 2 — Team Members & Presentation Contents (Topic 1)
+        f"""
+        <section class="slide">
+          {header_html("Topic 1 · Team Roster & Contents", "GROUP 08 Team Members & Presentation Contents")}
+          <div class="content col-stack" style="gap:0.14in;">
+            <div>
+              <div class="subhead" style="margin-bottom:0.06in;">Project Team Roster (GROUP 08 — Exactly 5 Members)</div>
+              <table class="tbl compact">
+                <thead><tr><th style="width:10%">Role</th><th style="width:23%">Student Full Name</th><th style="width:19%">Full Student ID</th><th>Primary Technical Ownership</th><th class="num" style="width:8%">Slides</th></tr></thead>
+                <tbody>{team_slide_rows}</tbody>
+              </table>
+            </div>
+            <div>
+              <div class="subhead" style="margin-bottom:0.06in;">Presentation Contents &amp; Structure</div>
+              <div class="flow-row" style="margin-top:0;gap:0.12in;">
+                <div class="flow-card" style="height:1.38in;"><div class="flow-hdr navy">01 · Problem &amp; Data</div><div class="flow-body"><div><b>Slides 3–4</b></div><div>e-KYC fraud threat,<br>KPIs &amp; DS0001 50k</div></div></div>
+                <div class="flow-card" style="height:1.38in;"><div class="flow-hdr navymid">02 · EDA &amp; Splits</div><div class="flow-body"><div><b>Slides 5–6</b></div><div>Blur/FFT forensics,<br>70/15/15 splits &amp; aug</div></div></div>
+                <div class="flow-card" style="height:1.38in;"><div class="flow-hdr teal">03 · 4 Vision Models</div><div class="flow-body"><div><b>Slides 7–8</b></div><div>Traditional CV, CNNs<br>&amp; ViT-B/16 baseline</div></div></div>
+                <div class="flow-card" style="height:1.38in;"><div class="flow-hdr blue">04 · Opt, Abl &amp; XAI</div><div class="flow-body"><div><b>Slides 9–13</b></div><div>OPT-1..3, unseen-gen,<br>Grad-CAM &amp; errors</div></div></div>
+                <div class="flow-card" style="height:1.38in;"><div class="flow-hdr teal">05 · Live App &amp; Gov</div><div class="flow-body"><div><b>Slides 14–16</b></div><div>HF Spaces live demo,<br>impact &amp; AI policy</div></div></div>
+              </div>
+            </div>
+            <div class="hero-links" style="margin-top:auto;">
+              <div><b>Live App (Hugging Face Spaces):</b> &nbsp;<span class="link-val">{LIVE_URL}</span></div>
+              <div><b>Source Code &amp; Full Reproducible Evidence:</b> &nbsp;<span class="link-val">{REPO_URL}</span></div>
+            </div>
+          </div>
+          {footer_html(M1, 2)}
+        </section>""",
+
+        # SLIDE 3 — Industry Problem & Architecture
         f"""
         <section class="slide">
           {header_html("Topic 2 · Industry Motivation & Architecture", "Industry Problem, Stakeholders & Proposed e-KYC Solution")}
@@ -136,10 +185,10 @@ def build_html() -> str:
               <div class="flow-card"><div class="flow-hdr teal">5. Visual Forensics</div><div class="flow-body">Grad-CAM layer4 +<br>2D FFT Spectrum</div></div>
             </div>
           </div>
-          {footer_html(M1, 2)}
+          {footer_html(M1, 3)}
         </section>""",
 
-        # SLIDE 3 — Dataset Overview
+        # SLIDE 4 — Dataset Overview
         f"""
         <section class="slide">
           {header_html("Topic 3 · Dataset & Annotations", "Dataset Overview: DS0001 (ArtiFact Face Subset — 50,000 Images)")}
@@ -168,10 +217,10 @@ def build_html() -> str:
               <div class="cap">Fig 02: 4 Real human faces (top row) vs. 12 distinct AI generators in DS0001.</div>
             </div>
           </div>
-          {footer_html(M1, 3)}
+          {footer_html(M1, 4)}
         </section>""",
 
-        # SLIDE 4 — Visual EDA
+        # SLIDE 5 — Visual EDA
         f"""
         <section class="slide">
           {header_html("Topic 3 · Visual Exploratory Data Analysis", "Class Balance, 13-Generator Spread & Environmental Variations")}
@@ -196,10 +245,10 @@ def build_html() -> str:
               </div>
             </div>
           </div>
-          {footer_html(M2, 4)}
+          {footer_html(M2, 5)}
         </section>""",
 
-        # SLIDE 5 — Spectral Forensics, Splits & Augmentation
+        # SLIDE 6 — Spectral Forensics, Splits & Augmentation
         f"""
         <section class="slide">
           {header_html("Topic 4 · Preprocessing, Augmentation & Splits", "Spectral Forensics, Leak-Free Splits & Training-Only Augmentation")}
@@ -222,10 +271,10 @@ def build_html() -> str:
               </div>
             </div>
           </div>
-          {footer_html(M2, 5)}
+          {footer_html(M2, 6)}
         </section>""",
 
-        # SLIDE 6 — Vision Architectures
+        # SLIDE 7 — Vision Architectures
         f"""
         <section class="slide">
           {header_html("Topic 5 · Vision Architectures & Baselines", "4 Meaningful Vision Models Across 3 Distinct Architectural Families")}
@@ -271,10 +320,10 @@ def build_html() -> str:
               </div>
             </div>
           </div>
-          {footer_html(M3, 6)}
+          {footer_html(M3, 7)}
         </section>""",
 
-        # SLIDE 7 — Baseline Comparison
+        # SLIDE 8 — Baseline Comparison
         f"""
         <section class="slide">
           {header_html("Topic 6 · Baseline Model Comparison", "Baseline Benchmark: Traditional CV vs. CNNs vs. ViT-B/16")}
@@ -302,10 +351,10 @@ def build_html() -> str:
               </div>
             </div>
           </div>
-          {footer_html(M3, 7)}
+          {footer_html(M3, 8)}
         </section>""",
 
-        # SLIDE 8 — Optimizations
+        # SLIDE 9 — Optimizations
         f"""
         <section class="slide">
           {header_html("Topic 5 & 6 · Optimization Before / After", "Three Controlled Optimizations on Winning ResNet-50 Backbone")}
@@ -326,10 +375,10 @@ def build_html() -> str:
               <div class="img-panel"><img src="{img_uri('models/fig10_threshold_pr_roc_curve.png')}" /></div>
             </div>
           </div>
-          {footer_html(M4, 8)}
+          {footer_html(M4, 9)}
         </section>""",
 
-        # SLIDE 9 — Ablations & Confusion Matrices
+        # SLIDE 10 — Ablations & Confusion Matrices
         f"""
         <section class="slide">
           {header_html("Topic 6 · Controlled Ablation & Quantitative Evaluation", "Ablation Studies, Confusion Matrices & Hardware Speed")}
@@ -365,10 +414,10 @@ def build_html() -> str:
               <div class="cap">Fig 11: Final ResNet-50 reduces errors by 74% vs. M1 Traditional CV (1,921 &rarr; 497 errors out of 7,500 test images).</div>
             </div>
           </div>
-          {footer_html(M4, 9)}
+          {footer_html(M4, 10)}
         </section>""",
 
-        # SLIDE 10 — Per-Generator Breakdown
+        # SLIDE 11 — Per-Generator Breakdown
         f"""
         <section class="slide">
           {header_html("Topic 6 & 7 · Granular Generalization", "Per-Generator Detection Rate Across All 13 Synthetic Generators")}
@@ -384,10 +433,10 @@ def build_html() -> str:
               </ul>
             </div>
           </div>
-          {footer_html(M4, 10)}
+          {footer_html(M4, 11)}
         </section>""",
 
-        # SLIDE 11 — Explainability
+        # SLIDE 12 — Explainability
         f"""
         <section class="slide">
           {header_html("Topic 7 · Model Explainability (XAI)", "Visual Explanations: Grad-CAM Spatial Attention & 2D FFT Spectra")}
@@ -410,10 +459,10 @@ def build_html() -> str:
               </div>
             </div>
           </div>
-          {footer_html(M4, 11)}
+          {footer_html(M4, 12)}
         </section>""",
 
-        # SLIDE 12 — Failure Cases
+        # SLIDE 13 — Failure Cases
         f"""
         <section class="slide">
           {header_html("Topic 7 · Error Analysis", "Failure-Case Analysis: False Positives & False Negatives")}
@@ -447,10 +496,10 @@ def build_html() -> str:
               </div>
             </div>
           </div>
-          {footer_html(M4, 12)}
+          {footer_html(M4, 13)}
         </section>""",
 
-        # SLIDE 13 — Live App Demo
+        # SLIDE 14 — Live App Demo
         f"""
         <section class="slide">
           {header_html("Topic 8 · Live Working Vision Application", "Deployed e-KYC App (Hugging Face Spaces + Streamlit)")}
@@ -482,10 +531,10 @@ def build_html() -> str:
               </div>
             </div>
           </div>
-          {footer_html(M5, 13)}
+          {footer_html(M5, 14)}
         </section>""",
 
-        # SLIDE 14 — Benefits, Limitations & Improvements
+        # SLIDE 15 — Benefits, Limitations & Improvements
         f"""
         <section class="slide">
           {header_html("Topic 9 · Industry Impact & Roadmap", "Industry Benefits, Validated Limitations & Future Improvements")}
@@ -518,10 +567,10 @@ def build_html() -> str:
               </ul>
             </div>
           </div>
-          {footer_html(M5, 14)}
+          {footer_html(M5, 15)}
         </section>""",
 
-        # SLIDE 15 — Contributions & AI Usage Declaration
+        # SLIDE 16 — Contributions & AI Usage Declaration
         f"""
         <section class="slide">
           {header_html("Topic 10 · Governance & Compliance", "Individual Team Member Contributions & AI Usage Declaration")}
@@ -557,7 +606,7 @@ def build_html() -> str:
               <div style="font-size:9.3pt;margin-top:3px;">GitHub: {REPO_URL} &nbsp;|&nbsp; Live App: {LIVE_URL}</div>
             </div>
           </div>
-          {footer_html(ALL5, 15)}
+          {footer_html(ALL5, 16)}
         </section>""",
     ]
 
@@ -573,9 +622,10 @@ def build_html() -> str:
     .top-bar { height: 0.07in; background: #0F2942; width: 100%; position: relative; flex-shrink: 0; }
     .top-bar.tall { height: 0.10in; }
     .top-bar-accent { height: 100%; width: 3.2in; background: #0D7A5F; }
-    .hero-inner { padding: 0.34in 0.55in 0.58in 0.55in; flex: 1; display: flex; flex-direction: column; gap: 0.15in; }
+    .hero-inner { padding: 0.34in 0.58in 0.62in 0.58in; flex: 1; display: flex; flex-direction: column; gap: 0.14in; }
+    .uni-eyebrow { font-size: 9.8pt; font-weight: 700; color: #0D7A5F; letter-spacing: 0.5px; }
     .hero-badge { display: inline-block; align-self: flex-start; background: #E6F4EF; border: 1px solid #0D7A5F; color: #0D7A5F; font-size: 9pt; font-weight: 700; padding: 0.06in 0.18in; border-radius: 5px; letter-spacing: 0.4px; }
-    .hero-title { font-size: 31pt; font-weight: 700; line-height: 1.15; color: #0F2942; }
+    .hero-title { font-size: 33pt; font-weight: 700; line-height: 1.14; color: #0F2942; }
     .hero-sub { font-size: 11.2pt; color: #475569; }
     .hero-rule { height: 1.5px; background: #CBD5E1; width: 100%; }
     .hero-tbl { border-radius: 6px; overflow: hidden; }
@@ -632,7 +682,7 @@ def build_html() -> str:
     .flow-hdr.navymid { background: #1E3A5F; }
     .flow-hdr.teal { background: #0D7A5F; }
     .flow-hdr.blue { background: #1D4ED8; }
-    .flow-body { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 9.5pt; padding: 0.08in; line-height: 1.35; }
+    .flow-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 9.5pt; padding: 0.08in; line-height: 1.38; gap: 3px; }
     .arrow { font-size: 16pt; font-weight: 700; color: #0D7A5F; }
 
     .img-panel { background: #fff; border: 1px solid #CBD5E1; border-radius: 7px; padding: 0.08in; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; overflow: hidden; }
@@ -719,12 +769,14 @@ def main() -> int:
         txt = page.get_text("text")
         assert "Speaker:" not in txt, f"PDF page {i} still contains 'Speaker:'!"
     p1_txt = doc[0].get_text("text")
+    assert "Shahriar Shakil" in p1_txt, "Slide 1 missing Course Instructor!"
+    p2_txt = doc[1].get_text("text")
     for m in TEAM:
-        assert m[2] in p1_txt, f"Slide 1 missing ID {m[2]}!"
+        assert m[2] in p2_txt, f"Slide 2 missing ID {m[2]}!"
     doc.close()
 
     size_mb = OUT_PDF.stat().st_size / (1024 * 1024)
-    print(f"[PASS] Generated {OUT_PDF} ({TOTAL} pages, {size_mb:.2f} MB) — white Slide 1, zero 'Speaker:' boxes, highlighted presenter footers verified!")
+    print(f"[PASS] Generated {OUT_PDF} ({TOTAL} pages, {size_mb:.2f} MB) — White Title (Course & Instructor) + Team/Contents Slide verified!")
     return 0
 
 

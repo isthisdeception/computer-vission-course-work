@@ -1,6 +1,6 @@
 # Presentation Speaker Script, Slide Ownership & Q&A Prep (`GROUP 08`)
 
-> **Slide Deck:** [`09_presentation/GROUP08_CV_Presentation.pptx`](./GROUP08_CV_Presentation.pptx) (15 Slides · 16:9 Widescreen · Mandatory 5-ID Footer Verified on Every Slide)  
+> **Slide Deck:** [`09_presentation/GROUP08_CV_Presentation.pptx`](./GROUP08_CV_Presentation.pptx) & [`GROUP08_CV_Presentation.pdf`](./GROUP08_CV_Presentation.pdf) (16 Slides · 16:9 Widescreen · Highlighted Per-Slide Presenter Footers)  
 > **Live Demo URL:** https://huggingface.co/spaces/isthisdeception/ekyc-ai-face-verification  
 > **Local Demo Backup:** `streamlit run 07_app/app.py`  
 > **Reminder (Assignment Section 8):** Bring slides to the in-class presentation; **do NOT submit the presentation file** (submit ONLY the Final PDF Report).
@@ -11,12 +11,12 @@
 
 | Speaker | Slides | Duration | Core Focus |
 |---|---|---|---|
-| **Member 1 — Md Assaduzzaman** (`0242310005101233`) | Slides 1–3 | ~2.5 min | Title, e-KYC Cybersecurity problem, KPIs, `DS0001` dataset & MIT license |
-| **Member 2 — Khadijatul Kobra Keya** (`0242310005101223`) | Slides 4–5 | ~2.0 min | Visual EDA, blur/FFT discoveries, leak-free 70/15/15 splits & training-only augmentation |
-| **Member 3 — Mymuna Ibnat Priota** (`0242310005101804`) | Slides 6–7 | ~2.0 min | 4 models across 3 families (Traditional CV, CNNs, ViT), Frozen vs. Fine-tuned ResNet-50 |
-| **Member 4 — Odito Al Nafiu** (`0242310005101253`) | Slides 8–12 | ~3.5 min | `OPT-1`–`OPT-3`, Ablations (`ABL-1A/B`), 13-generator breakdown, Grad-CAM, FFT & Failure Cases |
-| **Member 5 — Ishrat Jahan** (`0242310005101164`) | Slides 13–14 | ~2.5 min | **Live Hugging Face / Streamlit Demo**, 8/8 UAT results, Industry benefits, limitations & roadmap |
-| **All 5 Members** | Slide 15 | ~1.0 min | Individual contributions, AI Usage Declaration (`< 25%`), and Q&A |
+| **Member 1 — Md Assaduzzaman** (`0242310005101233`) | Slides 1–4 | ~2.5 min | Cover (Course & Instructor), Team/Contents, e-KYC Problem, KPIs & `DS0001` dataset |
+| **Member 2 — Khadijatul Kobra Keya** (`0242310005101223`) | Slides 5–6 | ~2.0 min | Visual EDA, blur/FFT discoveries, leak-free 70/15/15 splits & training-only augmentation |
+| **Member 3 — Mymuna Ibnat Priota** (`0242310005101804`) | Slides 7–8 | ~2.0 min | 4 models across 3 families (Traditional CV, CNNs, ViT), Frozen vs. Fine-tuned ResNet-50 |
+| **Member 4 — Odito Al Nafiu** (`0242310005101253`) | Slides 9–13 | ~3.5 min | `OPT-1`–`OPT-3`, Ablations (`ABL-1A/B`), 13-generator breakdown, Grad-CAM, FFT & Failure Cases |
+| **Member 5 — Ishrat Jahan** (`0242310005101164`) | Slides 14–15 | ~2.5 min | **Live Hugging Face / Streamlit Demo**, 8/8 UAT results, Industry benefits, limitations & roadmap |
+| **All 5 Members** | Slide 16 | ~1.0 min | Individual contributions, AI Usage Declaration (`< 25%`), and Q&A |
 
 ---
 
