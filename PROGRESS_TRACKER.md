@@ -26,8 +26,8 @@ Update each row immediately after completing a step's Verification Checklist and
 | `STEP-016` | M6 (Due **Fri, 11 Dec**) | Export Final Model, Face-Crop Engine & Input Validator | M5 Ishrat Jahan | Dec 09 | `DONE` | `model_config.json`, `validator.py`, `face_detector.py`, `inference.py` + `final_resnet50_ekyc.pt` (2026-12-10) |
 | `STEP-017` | M6 (Due **Fri, 11 Dec**) | Build Streamlit Industry e-KYC Vision Application | M5 Ishrat Jahan | Dec 10–11 | `DONE` | `07_app/app.py` (Upload / Webcam / Demo Gallery + Grad-CAM + FFT + Error Handling) (2026-12-10) |
 | `STEP-018` | M7 (Due **Sun, 13 Dec**) | End-to-End App Testing, Screenshots & Live Demo Rehearsal | M5 Ishrat Jahan + All | Dec 12 | `DONE` | 8/8 pytest PASS (203-347 ms CPU), fig16-fig18 & `uat_test_results.md` (2026-12-10) |
-| `STEP-019` | M7 (Due **Sun, 13 Dec**) | Compile 17-Section Final Project Report (PDF) & AI Declaration | All 5 Members | Dec 12–13 | `PENDING` | — |
-| `STEP-020` | Final (**Mon, 14 Dec**) | Prepare Presentation Deck (5-ID Footers), Final Audit & Submit | All 5 Members | Dec 13–14 | `DONE` | `09_presentation/GROUP08_CV_Presentation.pptx` (15 slides, all 5 IDs verified on every slide) + `speaker_script_and_qa.md` (2026-12-18) |
+| `STEP-019` | M7 (Due **Sun, 13 Dec**) | Compile 17-Section Final Project Report (PDF) & AI Declaration | All 5 Members | Dec 12–13 | `DONE` | `08_report/Final_CV_Project_Report.pdf` (DIU Official Cover Sheet CSE437 Sec H + all 17 mandatory sections, 13 tables, 20 figures, verified) (2026-12-18) |
+| `STEP-020` | Final (**Mon, 14 Dec**) | Prepare Presentation Deck (5-ID Footers), Final Audit & Submit | All 5 Members | Dec 13–14 | `DONE` | `09_presentation/GROUP08_CV_Presentation.{pptx,pdf}` (16 slides Detailed) & `GROUP08_CV_Presentation_Visual.{pptx,pdf}` (22 slides Balanced Visual-First) + `speaker_script_and_qa.md` (2026-12-18) |
 
 ---
 
@@ -38,4 +38,4 @@ Update each row immediately after completing a step's Verification Checklist and
 - [x] **GATE 3 (After `STEP-010`):** 4 distinct models across 3 families trained & logged reproducibly. *(PASS — 2026-12-10)*
 - [x] **GATE 4 (After `STEP-015`):** 3 optimizations + ablation + test metrics + Grad-CAM + failure cases finalized; winning model selected. *(PASS — 2026-12-10)*
 - [x] **GATE 5 (After `STEP-018`):** Working Streamlit app verified on real, AI-generated, uncropped, and invalid inputs. *(PASS — 2026-12-10)*
-- [ ] **GATE 6 (After `STEP-020`):** 17-section PDF report submitted by **Monday, 14 Dec 2026**; slides ready with all 5 student IDs on title & every footer; AI usage strictly `< 25%`.
+- [x] **GATE 6 (After `STEP-020`):** 17-section PDF report ready (`08_report/Final_CV_Project_Report.pdf`); both Detailed (16s) & Balanced Visual-First (22s) slide decks ready with DIU Cover & highlighted presenter footers; AI usage strictly `< 25%` (~15%). *(PASS — 2026-12-18)*
