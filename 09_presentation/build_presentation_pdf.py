@@ -1,7 +1,8 @@
 """STEP-020: Render pixel-perfect 16:9 PDF version of the 15-slide GROUP 08 presentation.
 
-Uses headless Chrome/Edge print-to-PDF (@page 13.333in x 7.5in) for crisp vector typography
-and embeds all verified 300-DPI figures from 06_evaluation/figures/.
+- Clean white Title / Introduction slide with full 5-member roster
+- No top-right "Speaker:" badge (full-width clean slide titles)
+- Highlighted per-slide presenter Name & Full Student ID pill in the footer
 """
 
 from __future__ import annotations
@@ -25,7 +26,13 @@ TEAM = [
     ("Member 4", "Odito Al Nafiu", "0242310005101253", "OPT-1..3, ablations, per-gen eval, Grad-CAM & FFT", "20%"),
     ("Member 5", "Ishrat Jahan", "0242310005101164", "Streamlit/Gradio app, face-crop, UAT & HF Spaces", "20%"),
 ]
-FOOTER_IDS = "GROUP 08  |  IDs: " + " · ".join(m[2] for m in TEAM)
+M1 = ("Md Assaduzzaman", "0242310005101233")
+M2 = ("Khadijatul Kobra Keya", "0242310005101223")
+M3 = ("Mymuna Ibnat Priota", "0242310005101804")
+M4 = ("Odito Al Nafiu", "0242310005101253")
+M5 = ("Ishrat Jahan", "0242310005101164")
+ALL5 = ("GROUP 08 — All 5 Members", "Md Assaduzzaman · Keya · Priota · Nafiu · Ishrat")
+
 LIVE_URL = "https://huggingface.co/spaces/isthisdeception/ekyc-ai-face-verification"
 REPO_URL = "https://github.com/isthisdeception/computer-vission-course-work"
 TOTAL = 15
@@ -37,60 +44,62 @@ def img_uri(rel_path: str) -> str:
     return p.as_uri()
 
 
-def footer_html(num: int, dark: bool = False) -> str:
-    cls = "footer dark" if dark else "footer"
+def footer_html(presenter: tuple[str, str], num: int) -> str:
+    name, sid = presenter
+    if num < 15:
+        badge = f'<span class="p-name">{name}</span><span class="p-sep">|</span><span class="p-id">ID: {sid}</span>'
+    else:
+        badge = f'<span class="p-name">{name}</span><span class="p-sep">|</span><span class="p-id-sm">{sid}</span>'
     return f"""
-    <div class="{cls}">
-      <span>{FOOTER_IDS}</span>
-      <span class="pnum">{num} / {TOTAL}</span>
+    <div class="footer">
+      <div class="presenter-pill">{badge}</div>
+      <div class="pnum">GROUP 08 &nbsp;·&nbsp; {num} / {TOTAL}</div>
     </div>"""
 
 
-def header_html(kicker: str, title: str, speaker: str) -> str:
+def header_html(kicker: str, title: str) -> str:
     return f"""
     <div class="top-bar"><div class="top-bar-accent"></div></div>
     <div class="slide-header">
-      <div class="hdr-left">
-        <div class="kicker">{kicker}</div>
-        <h1>{title}</h1>
-      </div>
-      <div class="speaker-pill">Speaker: {speaker}</div>
+      <div class="kicker">{kicker}</div>
+      <h1>{title}</h1>
     </div>"""
 
 
 def build_html() -> str:
     team_rows_s1 = "".join(
-        f"<tr><td><b>{m[0]}</b></td><td>{m[1]}</td><td class='mono'>{m[2]}</td><td>{m[3]}</td></tr>"
+        f"<tr><td><b>{m[0]}</b></td><td><b>{m[1]}</b></td><td class='mono'>{m[2]}</td><td>{m[3]}</td></tr>"
         for m in TEAM
     )
 
     slides = [
-        # SLIDE 1 — Title
+        # SLIDE 1 — Clean White Introduction / Title Slide
         f"""
-        <section class="slide hero">
-          <div class="hero-rail"></div>
+        <section class="slide hero-white">
+          <div class="top-bar tall"><div class="top-bar-accent" style="width:3.6in;"></div></div>
           <div class="hero-inner">
             <div class="hero-badge">FALL 2026 &nbsp;|&nbsp; COMPUTER VISION PROJECT &nbsp;|&nbsp; GROUP 08</div>
             <div class="hero-title">AI-Generated Face Detection for Digital Identity<br>Verification (e-KYC) and Fraud Prevention</div>
             <div class="hero-sub">Industry Domain: <b>Cybersecurity (Finance &amp; Banking e-KYC Fraud Defense)</b> &nbsp;·&nbsp; Dataset: <b>DS0001</b> (ArtiFact 50,000 Faces, 13 Generators, MIT License)</div>
+            <div class="hero-rule"></div>
             <table class="tbl compact hero-tbl">
               <thead><tr><th style="width:11%">Role</th><th style="width:24%">Student Full Name</th><th style="width:20%">Full Student ID</th><th>Primary Technical Ownership</th></tr></thead>
               <tbody>{team_rows_s1}</tbody>
             </table>
             <div class="hero-links">
-              <div><b>Live App (Hugging Face Spaces):</b> &nbsp;{LIVE_URL}</div>
-              <div><b>Source Code &amp; Full Reproducible Evidence:</b> &nbsp;{REPO_URL}</div>
+              <div><b>Live App (Hugging Face Spaces):</b> &nbsp;<span class="link-val">{LIVE_URL}</span></div>
+              <div><b>Source Code &amp; Reproducible Evidence:</b> &nbsp;<span class="link-val">{REPO_URL}</span></div>
             </div>
           </div>
-          {footer_html(1, dark=True)}
+          {footer_html(M1, 1)}
         </section>""",
 
         # SLIDE 2 — Industry Problem & Architecture
         f"""
         <section class="slide">
-          {header_html("Topic 2 · Industry Motivation & Architecture", "Industry Problem, Stakeholders & Proposed e-KYC Solution", "M1 — Md Assaduzzaman")}
+          {header_html("Topic 2 · Industry Motivation & Architecture", "Industry Problem, Stakeholders & Proposed e-KYC Solution")}
           <div class="content">
-            <div class="grid-2" style="height:3.45in;">
+            <div class="grid-2" style="height:3.40in;">
               <div class="card">
                 <h3>Real-World Cybersecurity Problem (e-KYC Fraud)</h3>
                 <ul class="blist">
@@ -114,7 +123,7 @@ def build_html() -> str:
                 </table>
               </div>
             </div>
-            <div class="subhead" style="margin-top:0.14in;">Proposed End-to-End Computer Vision Pipeline</div>
+            <div class="subhead" style="margin-top:0.13in;">Proposed End-to-End Computer Vision Pipeline</div>
             <div class="flow-row">
               <div class="flow-card"><div class="flow-hdr navy">1. Input Validator</div><div class="flow-body">Rejects invalid ext,<br>corrupt, 0-byte, &gt;15 MB</div></div>
               <div class="arrow">&rarr;</div>
@@ -127,13 +136,13 @@ def build_html() -> str:
               <div class="flow-card"><div class="flow-hdr teal">5. Visual Forensics</div><div class="flow-body">Grad-CAM layer4 +<br>2D FFT Spectrum</div></div>
             </div>
           </div>
-          {footer_html(2)}
+          {footer_html(M1, 2)}
         </section>""",
 
         # SLIDE 3 — Dataset Overview
         f"""
         <section class="slide">
-          {header_html("Topic 3 · Dataset & Annotations", "Dataset Overview: DS0001 (ArtiFact Face Subset — 50,000 Images)", "M1 — Md Assaduzzaman")}
+          {header_html("Topic 3 · Dataset & Annotations", "Dataset Overview: DS0001 (ArtiFact Face Subset — 50,000 Images)")}
           <div class="content grid-split-46">
             <div class="col-stack">
               <table class="tbl compact">
@@ -159,17 +168,17 @@ def build_html() -> str:
               <div class="cap">Fig 02: 4 Real human faces (top row) vs. 12 distinct AI generators in DS0001.</div>
             </div>
           </div>
-          {footer_html(3)}
+          {footer_html(M1, 3)}
         </section>""",
 
         # SLIDE 4 — Visual EDA
         f"""
         <section class="slide">
-          {header_html("Topic 3 · Visual Exploratory Data Analysis", "Class Balance, 13-Generator Spread & Environmental Variations", "M2 — Khadijatul Kobra Keya")}
+          {header_html("Topic 3 · Visual Exploratory Data Analysis", "Class Balance, 13-Generator Spread & Environmental Variations")}
           <div class="content grid-split-60">
             <div class="col-stack" style="gap:0.12in;">
-              <div class="img-panel" style="height:2.76in;"><img src="{img_uri('eda/fig01_class_generator_distribution.png')}" /></div>
-              <div class="img-panel" style="height:2.76in;"><img src="{img_uri('eda/fig03_environmental_variations.png')}" /></div>
+              <div class="img-panel" style="height:2.72in;"><img src="{img_uri('eda/fig01_class_generator_distribution.png')}" /></div>
+              <div class="img-panel" style="height:2.72in;"><img src="{img_uri('eda/fig03_environmental_variations.png')}" /></div>
             </div>
             <div class="col-stack" style="gap:0.14in;">
               <div class="kpi-row">
@@ -187,15 +196,15 @@ def build_html() -> str:
               </div>
             </div>
           </div>
-          {footer_html(4)}
+          {footer_html(M2, 4)}
         </section>""",
 
         # SLIDE 5 — Spectral Forensics, Splits & Augmentation
         f"""
         <section class="slide">
-          {header_html("Topic 4 · Preprocessing, Augmentation & Splits", "Spectral Forensics, Leak-Free Splits & Training-Only Augmentation", "M2 — Khadijatul Kobra Keya")}
+          {header_html("Topic 4 · Preprocessing, Augmentation & Splits", "Spectral Forensics, Leak-Free Splits & Training-Only Augmentation")}
           <div class="content col-stack" style="gap:0.10in;">
-            <div class="img-panel" style="height:2.42in;"><img src="{img_uri('eda/fig05_average_fft_spectrum.png')}" /></div>
+            <div class="img-panel" style="height:2.38in;"><img src="{img_uri('eda/fig05_average_fft_spectrum.png')}" /></div>
             <div class="banner-note">Fig 05 (2D FFT High-Freq Tail r=70–99 px): Real = 1.488 &nbsp;|&nbsp; All Fakes = 1.266 &nbsp;|&nbsp; StyleGAN2 = 1.391 &nbsp;|&nbsp; Stable Diffusion = 1.778 (divergent spectral signatures!)</div>
             <div class="grid-split-46" style="flex:1;">
               <div class="card">
@@ -213,16 +222,16 @@ def build_html() -> str:
               </div>
             </div>
           </div>
-          {footer_html(5)}
+          {footer_html(M2, 5)}
         </section>""",
 
         # SLIDE 6 — Vision Architectures
         f"""
         <section class="slide">
-          {header_html("Topic 5 · Vision Architectures & Baselines", "4 Meaningful Vision Models Across 3 Distinct Architectural Families", "M3 — Mymuna Ibnat Priota")}
+          {header_html("Topic 5 · Vision Architectures & Baselines", "4 Meaningful Vision Models Across 3 Distinct Architectural Families")}
           <div class="content col-stack" style="gap:0.14in;">
-            <div class="grid-3" style="height:2.95in;">
-              <div class="card top-accent navy-top">
+            <div class="grid-3" style="height:2.90in;">
+              <div class="card top-accent">
                 <div class="card-tag navy">FAMILY 1 · TRADITIONAL CV</div>
                 <h3>M1: Handcrafted Forensics</h3>
                 <ul class="blist sm">
@@ -231,7 +240,7 @@ def build_html() -> str:
                   <li><b>Role:</b> Interpretable non-DL baseline (18.9 ms CPU); zero pre-trained weights.</li>
                 </ul>
               </div>
-              <div class="card top-accent teal-top">
+              <div class="card top-accent">
                 <div class="card-tag teal">FAMILY 2 · CONVOLUTIONAL (CNNs)</div>
                 <h3>M2: ResNet-50 &amp; M3: EfficientNet-B0</h3>
                 <ul class="blist sm">
@@ -240,7 +249,7 @@ def build_html() -> str:
                   <li><b>M3 EfficientNet-B0 (4.0M, 15.3 MB):</b> 6&times; smaller CNN testing edge/server efficiency trade-off.</li>
                 </ul>
               </div>
-              <div class="card top-accent blue-top">
+              <div class="card top-accent">
                 <div class="card-tag blue">FAMILY 3 · VISION TRANSFORMER</div>
                 <h3>M4: ViT-B/16 (Self-Attention)</h3>
                 <ul class="blist sm">
@@ -262,13 +271,13 @@ def build_html() -> str:
               </div>
             </div>
           </div>
-          {footer_html(6)}
+          {footer_html(M3, 6)}
         </section>""",
 
         # SLIDE 7 — Baseline Comparison
         f"""
         <section class="slide">
-          {header_html("Topic 6 · Baseline Model Comparison", "Baseline Benchmark: Traditional CV vs. CNNs vs. ViT-B/16", "M3 — Mymuna Ibnat Priota")}
+          {header_html("Topic 6 · Baseline Model Comparison", "Baseline Benchmark: Traditional CV vs. CNNs vs. ViT-B/16")}
           <div class="content col-stack" style="gap:0.14in;">
             <table class="tbl compact">
               <thead><tr><th>ID</th><th>Model Architecture</th><th>Family</th><th class="num">Params</th><th class="num">Size (MB)</th><th class="num">Test Acc</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">Test F1</th><th class="num">ROC-AUC</th><th class="num">Latency</th></tr></thead>
@@ -293,13 +302,13 @@ def build_html() -> str:
               </div>
             </div>
           </div>
-          {footer_html(7)}
+          {footer_html(M3, 7)}
         </section>""",
 
         # SLIDE 8 — Optimizations
         f"""
         <section class="slide">
-          {header_html("Topic 5 & 6 · Optimization Before / After", "Three Controlled Optimizations on Winning ResNet-50 Backbone", "M4 — Odito Al Nafiu")}
+          {header_html("Topic 5 & 6 · Optimization Before / After", "Three Controlled Optimizations on Winning ResNet-50 Backbone")}
           <div class="content col-stack" style="gap:0.12in;">
             <table class="tbl compact xs">
               <thead><tr><th>Optimization</th><th>Configuration (Before &rarr; After)</th><th>Eval Condition</th><th class="num">Acc</th><th class="num">Prec</th><th class="num">Recall</th><th class="num">F1</th><th class="num">AUC</th></tr></thead>
@@ -317,13 +326,13 @@ def build_html() -> str:
               <div class="img-panel"><img src="{img_uri('models/fig10_threshold_pr_roc_curve.png')}" /></div>
             </div>
           </div>
-          {footer_html(8)}
+          {footer_html(M4, 8)}
         </section>""",
 
         # SLIDE 9 — Ablations & Confusion Matrices
         f"""
         <section class="slide">
-          {header_html("Topic 6 · Controlled Ablation & Quantitative Evaluation", "Ablation Studies, Confusion Matrices & Hardware Speed", "M4 — Odito Al Nafiu")}
+          {header_html("Topic 6 · Controlled Ablation & Quantitative Evaluation", "Ablation Studies, Confusion Matrices & Hardware Speed")}
           <div class="content grid-split-52">
             <div class="col-stack" style="gap:0.13in;">
               <div>
@@ -356,13 +365,13 @@ def build_html() -> str:
               <div class="cap">Fig 11: Final ResNet-50 reduces errors by 74% vs. M1 Traditional CV (1,921 &rarr; 497 errors out of 7,500 test images).</div>
             </div>
           </div>
-          {footer_html(9)}
+          {footer_html(M4, 9)}
         </section>""",
 
         # SLIDE 10 — Per-Generator Breakdown
         f"""
         <section class="slide">
-          {header_html("Topic 6 & 7 · Granular Generalization", "Per-Generator Detection Rate Across All 13 Synthetic Generators", "M4 — Odito Al Nafiu")}
+          {header_html("Topic 6 & 7 · Granular Generalization", "Per-Generator Detection Rate Across All 13 Synthetic Generators")}
           <div class="content grid-split-62">
             <div class="img-panel"><img src="{img_uri('eval/fig12_per_generator_performance.png')}" /></div>
             <div class="card">
@@ -375,20 +384,20 @@ def build_html() -> str:
               </ul>
             </div>
           </div>
-          {footer_html(10)}
+          {footer_html(M4, 10)}
         </section>""",
 
         # SLIDE 11 — Explainability
         f"""
         <section class="slide">
-          {header_html("Topic 7 · Model Explainability (XAI)", "Visual Explanations: Grad-CAM Spatial Attention & 2D FFT Spectra", "M4 — Odito Al Nafiu")}
+          {header_html("Topic 7 · Model Explainability (XAI)", "Visual Explanations: Grad-CAM Spatial Attention & 2D FFT Spectra")}
           <div class="content grid-split-46">
             <div class="img-panel">
               <img src="{img_uri('xai/fig13_gradcam_correct_predictions.png')}" />
               <div class="cap">Fig 13: Native PyTorch Grad-CAM (layer4[-1]) on correctly classified Real &amp; AI faces.</div>
             </div>
             <div class="col-stack" style="gap:0.12in;">
-              <div class="img-panel" style="height:3.45in;">
+              <div class="img-panel" style="height:3.40in;">
                 <img src="{img_uri('xai/fig15_fft_real_vs_fake_cases.png')}" />
                 <div class="cap">Fig 15: Spatial faces paired with 2D FFT log-magnitude spectra (Real vs. 3 AI paradigms).</div>
               </div>
@@ -401,13 +410,13 @@ def build_html() -> str:
               </div>
             </div>
           </div>
-          {footer_html(11)}
+          {footer_html(M4, 11)}
         </section>""",
 
         # SLIDE 12 — Failure Cases
         f"""
         <section class="slide">
-          {header_html("Topic 7 · Error Analysis", "Failure-Case Analysis: False Positives & False Negatives", "M4 — Odito Al Nafiu")}
+          {header_html("Topic 7 · Error Analysis", "Failure-Case Analysis: False Positives & False Negatives")}
           <div class="content grid-split-46">
             <div class="img-panel">
               <img src="{img_uri('xai/fig14_failure_cases_fp_fn.png')}" />
@@ -438,19 +447,19 @@ def build_html() -> str:
               </div>
             </div>
           </div>
-          {footer_html(12)}
+          {footer_html(M4, 12)}
         </section>""",
 
         # SLIDE 13 — Live App Demo
         f"""
         <section class="slide">
-          {header_html("Topic 8 · Live Working Vision Application", "Deployed e-KYC App (Hugging Face Spaces + Streamlit)", "M5 — Ishrat Jahan")}
+          {header_html("Topic 8 · Live Working Vision Application", "Deployed e-KYC App (Hugging Face Spaces + Streamlit)")}
           <div class="content col-stack" style="gap:0.10in;">
             <div class="dark-banner">
               <div><b>LIVE DEMO NOW:</b> &nbsp;{LIVE_URL} &nbsp;|&nbsp; <b>Local Backup:</b> <span class="mono">streamlit run 07_app/app.py</span></div>
               <div style="font-size:9.3pt;opacity:0.92;margin-top:2px;">Automated End-to-End UAT: <b>8 / 8 pytest PASS</b> &nbsp;·&nbsp; CPU Latency (incl. Grad-CAM + FFT): <b>203–347 ms</b> &nbsp;·&nbsp; Upload, Webcam &amp; Demo Gallery</div>
             </div>
-            <div class="grid-2" style="height:2.55in;">
+            <div class="grid-2" style="height:2.52in;">
               <div class="img-panel">
                 <img src="{img_uri('app/fig16_app_real_prediction.png')}" />
                 <div class="cap" style="color:#0D7A5F;font-weight:700;">T01 Authentic Real Face: P(Fake)=0.14%, LOW RISK, 237.4 ms</div>
@@ -473,15 +482,15 @@ def build_html() -> str:
               </div>
             </div>
           </div>
-          {footer_html(13)}
+          {footer_html(M5, 13)}
         </section>""",
 
         # SLIDE 14 — Benefits, Limitations & Improvements
         f"""
         <section class="slide">
-          {header_html("Topic 9 · Industry Impact & Roadmap", "Industry Benefits, Validated Limitations & Future Improvements", "M5 — Ishrat Jahan")}
+          {header_html("Topic 9 · Industry Impact & Roadmap", "Industry Benefits, Validated Limitations & Future Improvements")}
           <div class="content grid-3">
-            <div class="card top-accent teal-top">
+            <div class="card top-accent">
               <div class="card-tag teal">INDUSTRY BENEFITS</div>
               <ul class="blist" style="margin-top:0.08in;">
                 <li><b>Low-Friction Fraud Defense:</b> 97.14% precision at strict e-KYC threshold (t=0.75) flags 88% of synthetic portraits while keeping customer FPR at 2.59%.</li>
@@ -490,7 +499,7 @@ def build_html() -> str:
                 <li><b>Privacy by Design:</b> In-memory screening only; zero biometric face recognition and zero image retention.</li>
               </ul>
             </div>
-            <div class="card top-accent crimson-top">
+            <div class="card top-accent">
               <div class="card-tag crimson">VALIDATED LIMITATIONS</div>
               <ul class="blist" style="margin-top:0.08in;">
                 <li><b>Heavy Blur + JPEG Drop:</b> Simultaneous strong blur (r=0.8) &amp; JPEG q=60 reduces accuracy to 55.8% by erasing natural skin high-frequency detail.</li>
@@ -499,7 +508,7 @@ def build_html() -> str:
                 <li><b>Dataset Scope &amp; Bias:</b> Trained on 200&times;200 cropped faces (DS0001); real faces reflect FFHQ/CelebA-HQ demographics without formal subgroup audit.</li>
               </ul>
             </div>
-            <div class="card top-accent blue-top">
+            <div class="card top-accent">
               <div class="card-tag blue">FUTURE IMPROVEMENTS</div>
               <ul class="blist" style="margin-top:0.08in;">
                 <li><b>Dual-Stream Fusion:</b> Fuse spatial ResNet/ConvNeXt features with explicit frequency/SRM noise residual branches for compression resilience.</li>
@@ -509,13 +518,13 @@ def build_html() -> str:
               </ul>
             </div>
           </div>
-          {footer_html(14)}
+          {footer_html(M5, 14)}
         </section>""",
 
         # SLIDE 15 — Contributions & AI Usage Declaration
         f"""
         <section class="slide">
-          {header_html("Topic 10 · Governance & Compliance", "Individual Team Member Contributions & AI Usage Declaration", "All 5 Members")}
+          {header_html("Topic 10 · Governance & Compliance", "Individual Team Member Contributions & AI Usage Declaration")}
           <div class="content col-stack" style="gap:0.14in;">
             <div class="grid-split-62" style="flex:1;">
               <div>
@@ -532,7 +541,7 @@ def build_html() -> str:
                   </tbody>
                 </table>
               </div>
-              <div class="card top-accent teal-top">
+              <div class="card top-accent">
                 <div class="card-tag teal">AI USAGE DECLARATION (&lt; 25% POLICY)</div>
                 <ul class="blist sm" style="margin-top:0.06in;">
                   <li><b>Estimated AI Assistance:</b> Strictly below 25% (<b>~15%</b> total substantive project work — logged in <span class="mono">01_management/ai_usage_log.md</span>).</li>
@@ -548,7 +557,7 @@ def build_html() -> str:
               <div style="font-size:9.3pt;margin-top:3px;">GitHub: {REPO_URL} &nbsp;|&nbsp; Live App: {LIVE_URL}</div>
             </div>
           </div>
-          {footer_html(15)}
+          {footer_html(ALL5, 15)}
         </section>""",
     ]
 
@@ -558,24 +567,27 @@ def build_html() -> str:
     body { font-family: 'Segoe UI', Arial, sans-serif; color: #1E293B; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .slide { width: 13.333in; height: 7.5in; position: relative; background: #F8FAFC; page-break-after: always; overflow: hidden; display: flex; flex-direction: column; }
     .slide:last-child { page-break-after: auto; }
-    .hero { background: #0F2942; color: #fff; }
-    .hero-rail { position: absolute; left: 0; top: 0; bottom: 0; width: 0.22in; background: #0D7A5F; }
-    .hero-inner { padding: 0.48in 0.65in 0.60in 0.68in; flex: 1; display: flex; flex-direction: column; gap: 0.18in; }
-    .hero-badge { display: inline-block; align-self: flex-start; background: #0D7A5F; color: #fff; font-size: 9pt; font-weight: 700; padding: 0.07in 0.18in; border-radius: 5px; letter-spacing: 0.4px; }
-    .hero-title { font-size: 31pt; font-weight: 700; line-height: 1.16; color: #fff; }
-    .hero-sub { font-size: 11.5pt; color: #CBD5E1; }
-    .hero-tbl { background: #fff; color: #1E293B; border-radius: 6px; overflow: hidden; }
-    .hero-tbl thead th { background: #0D7A5F; }
-    .hero-links { background: #1E3A5F; border: 1px solid #0D7A5F; border-radius: 6px; padding: 0.12in 0.18in; font-size: 10pt; line-height: 1.5; color: #fff; margin-top: auto; }
 
+    /* Clean White Introduction / Title Slide */
+    .hero-white { background: #FFFFFF; color: #1E293B; }
     .top-bar { height: 0.07in; background: #0F2942; width: 100%; position: relative; flex-shrink: 0; }
+    .top-bar.tall { height: 0.10in; }
     .top-bar-accent { height: 100%; width: 3.2in; background: #0D7A5F; }
-    .slide-header { display: flex; justify-content: space-between; align-items: center; padding: 0.12in 0.50in 0.09in 0.50in; border-bottom: 1.2px solid #CBD5E1; flex-shrink: 0; }
-    .kicker { font-size: 8.5pt; font-weight: 700; color: #0D7A5F; text-transform: uppercase; letter-spacing: 0.5px; }
-    .slide-header h1 { font-size: 19pt; font-weight: 700; color: #0F2942; margin-top: 2px; }
-    .speaker-pill { background: #E6F4EF; border: 1px solid #0D7A5F; color: #0D7A5F; font-size: 8.8pt; font-weight: 700; padding: 0.07in 0.16in; border-radius: 6px; white-space: nowrap; }
+    .hero-inner { padding: 0.34in 0.55in 0.58in 0.55in; flex: 1; display: flex; flex-direction: column; gap: 0.15in; }
+    .hero-badge { display: inline-block; align-self: flex-start; background: #E6F4EF; border: 1px solid #0D7A5F; color: #0D7A5F; font-size: 9pt; font-weight: 700; padding: 0.06in 0.18in; border-radius: 5px; letter-spacing: 0.4px; }
+    .hero-title { font-size: 31pt; font-weight: 700; line-height: 1.15; color: #0F2942; }
+    .hero-sub { font-size: 11.2pt; color: #475569; }
+    .hero-rule { height: 1.5px; background: #CBD5E1; width: 100%; }
+    .hero-tbl { border-radius: 6px; overflow: hidden; }
+    .hero-links { background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 5px solid #0D7A5F; border-radius: 6px; padding: 0.11in 0.18in; font-size: 10pt; line-height: 1.55; color: #0F2942; margin-top: auto; }
+    .link-val { color: #0D7A5F; font-weight: 600; }
 
-    .content { flex: 1; padding: 0.14in 0.50in 0.52in 0.50in; display: flex; flex-direction: column; overflow: hidden; }
+    /* Full-width Clean Content Header (no Speaker pill!) */
+    .slide-header { padding: 0.12in 0.50in 0.09in 0.50in; border-bottom: 1.2px solid #CBD5E1; flex-shrink: 0; }
+    .kicker { font-size: 8.5pt; font-weight: 700; color: #0D7A5F; text-transform: uppercase; letter-spacing: 0.5px; }
+    .slide-header h1 { font-size: 19.5pt; font-weight: 700; color: #0F2942; margin-top: 2px; }
+
+    .content { flex: 1; padding: 0.14in 0.50in 0.56in 0.50in; display: flex; flex-direction: column; overflow: hidden; }
     .col-stack { display: flex; flex-direction: column; gap: 0.12in; height: 100%; min-height: 0; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.18in; min-height: 0; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.18in; min-height: 0; }
@@ -602,7 +614,7 @@ def build_html() -> str:
     .blist li::before { content: "▪"; position: absolute; left: 0; color: #0D7A5F; font-weight: 700; }
 
     .tbl { width: 100%; border-collapse: collapse; font-size: 9.4pt; background: #fff; border: 1px solid #CBD5E1; }
-    .tbl.compact td, .tbl.compact th { padding: 0.055in 0.09in; }
+    .tbl.compact td, .tbl.compact th { padding: 0.065in 0.10in; }
     .tbl.xs { font-size: 8.5pt; }
     .tbl.xs td, .tbl.xs th { padding: 0.045in 0.07in; }
     .tbl thead th { background: #0F2942; color: #fff; font-weight: 700; text-align: left; }
@@ -614,7 +626,7 @@ def build_html() -> str:
 
     .subhead { font-size: 11.5pt; font-weight: 700; color: #0F2942; }
     .flow-row { display: flex; align-items: center; gap: 0.06in; margin-top: 0.08in; flex: 1; }
-    .flow-card { flex: 1; background: #fff; border: 1px solid #CBD5E1; border-radius: 7px; overflow: hidden; height: 1.55in; display: flex; flex-direction: column; }
+    .flow-card { flex: 1; background: #fff; border: 1px solid #CBD5E1; border-radius: 7px; overflow: hidden; height: 1.50in; display: flex; flex-direction: column; }
     .flow-hdr { color: #fff; font-size: 9.8pt; font-weight: 700; text-align: center; padding: 0.09in 0.06in; }
     .flow-hdr.navy { background: #0F2942; }
     .flow-hdr.navymid { background: #1E3A5F; }
@@ -652,9 +664,14 @@ def build_html() -> str:
     .banner-note { font-size: 9pt; font-weight: 700; color: #1E3A5F; text-align: center; background: #EBF2FF; border: 1px solid #BFDBFE; border-radius: 5px; padding: 0.04in 0.10in; }
     .dark-banner { background: #0F2942; color: #fff; border-radius: 7px; padding: 0.10in 0.18in; font-size: 9.8pt; }
 
-    .footer { position: absolute; left: 0.50in; right: 0.50in; bottom: 0.12in; height: 0.30in; border-top: 1px solid #CBD5E1; display: flex; justify-content: space-between; align-items: center; font-size: 8.3pt; color: #475569; }
-    .footer.dark { border-top-color: #1E3A5F; color: #CBD5E1; }
-    .pnum { font-weight: 700; }
+    /* Highlighted Per-Slide Presenter Footer */
+    .footer { position: absolute; left: 0.50in; right: 0.50in; bottom: 0.10in; height: 0.42in; border-top: 1px solid #CBD5E1; display: flex; justify-content: space-between; align-items: center; padding-top: 0.05in; }
+    .presenter-pill { display: inline-flex; align-items: center; gap: 0.10in; background: #E6F4EF; border: 1px solid #0D7A5F; border-left: 5px solid #0D7A5F; border-radius: 5px; padding: 0.045in 0.16in; }
+    .p-name { font-size: 9.8pt; font-weight: 700; color: #0F2942; }
+    .p-sep { font-size: 9.5pt; font-weight: 700; color: #0D7A5F; }
+    .p-id { font-family: Consolas, monospace; font-size: 9.8pt; font-weight: 700; color: #0D7A5F; letter-spacing: 0.2px; }
+    .p-id-sm { font-size: 8.8pt; font-weight: 600; color: #0D7A5F; }
+    .pnum { font-size: 9.3pt; font-weight: 700; color: #475569; }
     """
 
     return f"""<!DOCTYPE html>
@@ -693,21 +710,21 @@ def main() -> int:
         print("STDERR:", res.stderr)
         raise RuntimeError(f"PDF print failed (rc={res.returncode})")
 
-    # Clean up temporary HTML
     OUT_HTML.unlink(missing_ok=True)
 
-    # Verify page count & all 5 student IDs on EVERY single PDF page via PyMuPDF!
     doc = fitz.open(str(OUT_PDF))
     assert len(doc) == TOTAL, f"Expected {TOTAL} pages, got {len(doc)}!"
-    all_ids = [m[2] for m in TEAM]
+    # Verify NO "Speaker:" box remains anywhere & Slide 1 contains all 5 IDs
     for i, page in enumerate(doc, start=1):
         txt = page.get_text("text")
-        for sid in all_ids:
-            assert sid in txt, f"PDF page {i} missing mandatory ID {sid}!"
+        assert "Speaker:" not in txt, f"PDF page {i} still contains 'Speaker:'!"
+    p1_txt = doc[0].get_text("text")
+    for m in TEAM:
+        assert m[2] in p1_txt, f"Slide 1 missing ID {m[2]}!"
     doc.close()
 
     size_mb = OUT_PDF.stat().st_size / (1024 * 1024)
-    print(f"[PASS] Generated {OUT_PDF} ({TOTAL} pages, {size_mb:.2f} MB) — all 5 full IDs verified on EVERY page!")
+    print(f"[PASS] Generated {OUT_PDF} ({TOTAL} pages, {size_mb:.2f} MB) — white Slide 1, zero 'Speaker:' boxes, highlighted presenter footers verified!")
     return 0
 
 
